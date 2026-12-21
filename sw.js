@@ -1,4 +1,4 @@
-const V='bt-v8-icones',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','hero.svg','icon.svg','logo.svg','apple-touch-icon.png','icon-maskable-512.png'];
+const V='bt-v8-equilibrio',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','hero.svg','icon.svg','logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;

@@ -4,7 +4,7 @@
 <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#FFD66B"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17503E"/><stop offset="1" stop-color="#114233"/></linearGradient>
 <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8BE8A"/><stop offset=".5" stop-color="#A67C52"/><stop offset="1" stop-color="#0E3B2E"/></linearGradient>
-<radialGradient id="ballg" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".6" stop-color="#D4F531"/><stop offset="1" stop-color="#9DBA10"/></radialGradient>
+<radialGradient id="ballg" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#F4E0D4"/><stop offset=".6" stop-color="#E07856"/><stop offset="1" stop-color="#B4552D"/></radialGradient>
 </defs>
 <rect width="1000" height="760" fill="url(#sky)"/>
 <circle cx="610" cy="470" r="190" fill="url(#sun)" opacity=".95"/>
