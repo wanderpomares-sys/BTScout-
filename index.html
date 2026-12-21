@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BT Scout – Beach tennis: placar, scout e turma</title>
-<meta name="claude:search" content="App de beach tennis com placar oficial ponto a ponto (ponto decisivo, tie-break e super tie-break), scout de cada jogador, turma do dia com sorteio de duplas, americano e Super 8, racha da quadra, torneios e placar na TV. Visual de pôr do sol na areia, em magenta, laranja e lima.">
+<meta name="claude:search" content="App de beach tennis com placar oficial ponto a ponto (ponto decisivo, tie-break e super tie-break), scout de cada jogador, turma do dia com sorteio de duplas, americano e Super 8, racha da quadra, torneios e placar na TV. Visual Premium "Clube à beira-mar": marfim, verde-garrafa, areia clara e fio dourado.">
 <meta name="description" content="Placar oficial de beach tennis, scout de cada jogador, turma do dia com sorteio de duplas, americano e racha da quadra, torneios e placar na TV. Grátis e sem anúncios.">
-<meta name="theme-color" content="#2E0A22">
+<meta name="theme-color" content="#0E3B2E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,10 +20,9 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BT Scout – Beach tennis"><meta name="twitter:description" content="Placar oficial, scout, americano e racha da quadra."><meta name="twitter:image" content="https://wanderpomares-sys.github.io/BTScout-/og.jpg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Plano v3 — "Fim de tarde na areia". Base azul-marinho e azul-vivo, sol dourado só para destaque, coral discreto para o adversário.
-   Títulos e números: Bricolage Grotesque (eixo estreito nos placares). Corpo: DM Sans. Cartões brancos com sombra suave, sem bordas pesadas. */
+/* BT Scout — base herdada; o tema vigente "Clube à beira-mar" está no fim deste <style> e manda na apresentação. */
 :root{--bg:#FFF7F0;--card:#FFFFFF;--ink:#2E0A22;--mut:#855B71;--line:#F2E2DA;--soft:#FCEDE6;--sea:#D1106F;--sea-d:#C91265;--onsea:#FFFFFF;--adv:#F2554A;--gold:#D4F531;--ok:#0E9F6E;--bad:#E0384A;--neu:#946B81;--hero:#2E0A22;--court:#E9D3A0;--sh:0 1px 2px rgba(42,11,36,.05),0 8px 24px rgba(42,11,36,.07);
 --fd:'Unbounded','Arial Black',system-ui,sans-serif;--fb:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F0714;--card:#300F21;--ink:#FFEAF5;--mut:#C093AB;--line:#4A1E36;--soft:#3F162C;--sea:#FF7CB6;--sea-d:#FF5BA1;--onsea:#30071A;--adv:#FF7A6E;--ok:#34C98A;--bad:#FF6B7A;--neu:#A87F95;--sh:none;color-scheme:dark}}
@@ -418,7 +417,7 @@ svg.court{max-width:540px}
 #toast{bottom:28px}
 }
 @media (min-width:1400px){.mg{grid-template-columns:repeat(4,1fr)}}
-/* ===== BT Scout: identidade própria (pôr do sol na areia: magenta, laranja, bola lima e ameixa) ===== */
+/* ===== BT Scout: cores por área (substituídas pelo tema Clube à beira-mar no fim) ===== */
 :root{--c-scout:#D1106F;--c-treino:#F26B1D;--c-turma:#7A3FF2;--c-torneios:#E39400;--c-caixa:#119A57;--c-mais:#5E6A8C;--c-eventos:#F0543C;--c-palp:#E8366F;--c-rei:#C99300;--c-ag:#0A8FA8;--c-msg:#5B5BE8;--c-eq:#6B7590;--c-duplas:#F27B1A;--c-conta:#0E9F80;--c-placar:#B0125E;--c-tv:#4A1240;
  --a-sq:#D1106F;--a-dv:#7A3FF2;--a-vo:#0A8FA8;--a-sm:#F26B1D;--a-lb:#E39400;--a-df:#119A57;--ball:#D4F531;--plum:#2E0A22}
 h1,h2,h3,.num{letter-spacing:-.01em}
@@ -483,6 +482,223 @@ table.sb.big tr:first-child td.h{font-size:clamp(12px,1.6vw,22px)}table.sb.big .
 .pd b{font:700 15px var(--fd)}.pd small{opacity:.9}.pd .md{font:800 22px var(--fd)}
 .pd.p1{order:2;background:linear-gradient(180deg,#F2B705,#C98A00);min-height:150px;color:#2A0B24}.pd.p2{order:1;background:linear-gradient(180deg,#A9A2B8,#7E7690);min-height:120px}.pd.p3{order:3;background:linear-gradient(180deg,#E58A4E,#B45A22);min-height:100px}
 .lg-logo{width:84px;height:84px;margin:0 auto 6px;border-radius:26px;display:grid;place-items:center;color:var(--plum);background:radial-gradient(circle at 35% 30%,#F6FFB8,var(--ball) 60%,#9DBA10)}
+/* ============================================================
+   BT Scout — Tema Premium "Clube à beira-mar" (v8)
+   Aplicar: colar este bloco no FIM do <style> do index.html,
+   trocar o link de fontes por Fraunces + Plus Jakarta Sans e
+   theme-color para #0E3B2E. Nenhuma função é alterada: é só
+   apresentação sobre as classes que já existem.
+   Público fino e esportista: marfim, verde-garrafa, areia
+   clara e fio dourado. Magenta só em microdetalhe (raquete do
+   logo), lima só no ponto "ao vivo" (bola do logo).
+   ============================================================ */
+:root{
+  --bg:#F7F3EA; --card:#FFFDF8; --ink:#16302A; --mut:#5F7268;
+  --line:#E4DCC8; --soft:#EFE8D8;
+  --sea:#0E3B2E; --sea-d:#0A2E23; --onsea:#F7F3EA;
+  --adv:#8A6D3B; --gold:#C9A45C; --ok:#1E7A4F; --bad:#B3402E; --neu:#8A948C;
+  --hero:#0E3B2E; --court:#E9D9B4;
+  --sh:0 1px 2px rgba(14,59,46,.05),0 10px 28px -18px rgba(14,59,46,.35);
+  --fd:'Fraunces',Georgia,'Times New Roman',serif;
+  --fb:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --tc:#0E3B2E; --tc2:#C9A45C; --b1:#F7F3EA; --b2:#F1EAD9; --hi:rgba(255,255,255,.9);
+  --ball:#D4F531; --plum:#0E3B2E;
+  --c-scout:#0E3B2E;--c-treino:#0E3B2E;--c-turma:#0E3B2E;--c-torneios:#0E3B2E;
+  --c-caixa:#0E3B2E;--c-mais:#0E3B2E;--c-eventos:#0E3B2E;--c-palp:#0E3B2E;
+  --c-rei:#0E3B2E;--c-ag:#0E3B2E;--c-msg:#0E3B2E;--c-eq:#0E3B2E;
+  --c-duplas:#0E3B2E;--c-conta:#0E3B2E;--c-placar:#0E3B2E;--c-tv:#0E3B2E;
+  --fS:#0E3B2E;--fR:#0E3B2E;--fA:#0E3B2E;--fB:#0E3B2E;--fD:#0E3B2E;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1F19;--card:#122A22;--ink:#F1EAD9;--mut:#A9BCAE;--line:#24443A;
+  --soft:#183329;--sea:#C9A45C;--sea-d:#B8934A;--onsea:#122A22;--adv:#D8BE8A;
+  --ok:#4CC38A;--bad:#E88A76;--neu:#93A69A;--b1:#0B1F19;--b2:#0E2620;
+  --hi:rgba(255,255,255,.07);--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1F19;--card:#122A22;--ink:#F1EAD9;--mut:#A9BCAE;--line:#24443A;
+  --soft:#183329;--sea:#C9A45C;--sea-d:#B8934A;--onsea:#122A22;--adv:#D8BE8A;
+  --ok:#4CC38A;--bad:#E88A76;--neu:#93A69A;--b1:#0B1F19;--b2:#0E2620;
+  --hi:rgba(255,255,255,.07);--sh:none;color-scheme:dark}
+
+/* fundo calmo, sem arco-íris por tela */
+body{background:linear-gradient(180deg,var(--b1),var(--b2));background-attachment:fixed}
+h1,h2,h3{font-family:var(--fd);font-weight:600;letter-spacing:0}
+h2{font-size:20px;margin:28px 2px 12px}
+h2::before{width:22px;height:2px;border-radius:2px;background:var(--gold);box-shadow:none}
+.num,.tile b,.psc,.mini .mm b,.lg .res,.hl b,.mt b,.pc b,.inst b,.man summary{font-family:var(--fd);font-weight:600;font-variation-settings:normal}
+.mut,.sm{color:var(--mut)}
+
+/* cabeçalho de clube: verde-garrafa, fio dourado, linhas finas da quadra */
+.hero{--hc:#0E3B2E;--hc2:#C9A45C;color:#F7F3EA;border-radius:0 0 28px 28px;
+  background:linear-gradient(160deg,#114233 0%,#0E3B2E 58%,#0A2E23 100%);
+  box-shadow:inset 0 -2px 0 var(--gold),0 14px 30px -20px rgba(14,59,46,.55)}
+.hero::before{right:-70px;top:-90px;width:190px;height:190px;border:1px solid rgba(201,164,92,.45);
+  background:radial-gradient(circle,transparent 58%,rgba(201,164,92,.16) 59%,transparent 62%);box-shadow:none;opacity:1}
+.hero::after{right:38px;bottom:-34px;width:64px;height:64px;border:1px solid rgba(247,243,234,.28);
+  background:transparent;box-shadow:none;opacity:1}
+.hero h1{font:600 32px/1.05 var(--fd);color:#F7F3EA}
+.hero .sub,.hero .mut,.hero .dt{color:#E9E0C8;opacity:.92}
+.hero .hi{color:#0E3B2E;background:linear-gradient(150deg,#FFFDF8,#EFE8D8);box-shadow:inset 0 0 0 1px var(--gold)}
+.hero .pill,.hero button.pill{background:rgba(247,243,234,.14);color:#F7F3EA;box-shadow:inset 0 0 0 1px rgba(201,164,92,.55)}
+.hero .tag{background:rgba(247,243,234,.16);color:#F7F3EA}
+.hero .btn.lt{background:#F7F3EA;color:#0E3B2E;box-shadow:none}
+.hero.mh .av{background:linear-gradient(150deg,#17503E,#0E3B2E);color:#E9D9B4;box-shadow:inset 0 0 0 1px var(--gold)}
+.hero.mh h1,.hero.mh .sub{color:#F7F3EA}
+
+/* início: hero mais baixo, placar e atalhos mandam */
+.hh{min-height:300px;border-radius:0 0 28px 28px;box-shadow:inset 0 -2px 0 var(--gold)}
+.hh .ph{filter:saturate(.72) brightness(.92)}
+.hh .pv{background:linear-gradient(90deg,rgba(10,46,35,.72) 0%,rgba(10,46,35,.32) 58%,transparent 85%),linear-gradient(180deg,rgba(10,46,35,.5),transparent 40%,transparent 62%,rgba(10,46,35,.62))}
+.hh h1{font:600 42px/1.02 var(--fd)}
+.hh .ct .btn{min-height:56px;font-size:16.5px;border-radius:16px}
+.hh .ct .btn.gold,.hh:not(.p-noite) .ct .btn.gold{background:#F7F3EA;color:#0E3B2E;box-shadow:inset 0 0 0 1px var(--gold)}
+.hh .ct .btn.tvb{background:rgba(247,243,234,.16);color:#F7F3EA;box-shadow:inset 0 0 0 1px rgba(247,243,234,.4)}
+
+/* atalhos grandes, um toque, sem cor por área */
+.qa{gap:10px}
+.qa button,.mt{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);color:var(--ink)}
+.qa button{min-height:92px;font-size:13.5px}
+.qa .ci,.mt .ci{color:#0E3B2E;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.qa button:active,.mt:active{transform:scale(.98)}
+.mt b{font-size:18px}
+.mg{gap:12px}
+
+/* cartões planos e elegantes */
+.card,.tile,.mini{border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);
+  background:var(--card);padding:16px}
+.card::before{display:none}
+.card.go,.card.ar,.card.hi{margin-bottom:12px;box-shadow:var(--sh)}
+.card.go:active{transform:scale(.99);background:var(--soft)}
+.card.flat{background:transparent;border:1.5px dashed var(--line);box-shadow:none}
+.tile,.card.steps,.card.inset{background:var(--card);box-shadow:var(--sh)}
+.tile b{color:var(--ink)}
+.hl div,.tiles .tile{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.hl div::after,.tiles .tile::after{display:none}
+.hl small,.hl em,.tile span{color:var(--mut);opacity:1}
+.steps .rowi::before{background:var(--soft);color:#0E3B2E;box-shadow:inset 0 0 0 1px var(--gold);font-family:var(--fd)}
+
+/* botões: verde-garrafa manda, dourado é detalhe */
+.btn{border-radius:16px;min-height:52px;font-size:16px;background:#0E3B2E;color:#F7F3EA;
+  text-shadow:none;box-shadow:inset 0 -2px 0 var(--gold)}
+.btn:active{transform:scale(.985);filter:brightness(1.12);box-shadow:inset 0 -2px 0 var(--gold)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.dng{background:#B3402E;color:#fff;box-shadow:none}
+.btn.adv{background:#8A6D3B;color:#fff;box-shadow:none}
+.btn.gold{background:#C9A45C;color:#16302A;box-shadow:none;font-weight:800}
+.btn.lt{background:#F7F3EA;color:#0E3B2E;box-shadow:none}
+.btn.act{background:#0E3B2E;color:#F7F3EA;box-shadow:inset 0 -2px 0 var(--gold)}
+.btn.ptn{background:#0E3B2E;color:#F7F3EA;box-shadow:inset 0 -3px 0 var(--gold)}
+.btn.pta{background:#EFE8D8;color:#16302A;box-shadow:inset 0 0 0 1px var(--line)}
+.chip{background:var(--card);border:1px solid var(--line);box-shadow:none;min-height:42px;padding:9px 16px}
+.chip.on{background:#0E3B2E;color:#F7F3EA;border-color:#0E3B2E;box-shadow:none}
+.seg{background:var(--soft);border:1px solid var(--line)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px rgba(14,59,46,.35)}
+input,select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:#0E3B2E;box-shadow:0 0 0 4px rgba(201,164,92,.3)}
+.tag{background:var(--soft);color:var(--ink)}
+.tag.gold{background:#C9A45C;color:#16302A}
+.prog{background:var(--soft)}.prog i{background:#0E3B2E}
+table th{background:var(--soft)}table tbody tr:nth-child(even) td{background:rgba(239,232,216,.5)}
+
+/* navegação inferior marfim, ativo verde com fio dourado */
+nav{background:rgba(255,253,248,.94);backdrop-filter:blur(14px);border:1px solid var(--line);
+  box-shadow:0 14px 34px -18px rgba(14,59,46,.45);padding:4px 2px}
+nav button{color:var(--mut);font-size:12px}
+nav .ib{color:inherit}
+nav button.on{color:#0E3B2E}
+nav button.on .ib{background:var(--soft);box-shadow:inset 0 -2px 0 var(--gold);transform:none}
+
+/* ao vivo e placar: dominante, legível no sol */
+.live{background:linear-gradient(150deg,#114233,#0E3B2E);border-radius:22px;box-shadow:inset 0 -2px 0 var(--gold),var(--sh)}
+.live .dot{background:var(--ball);box-shadow:0 0 0 0 rgba(212,245,49,.7)}
+.board{background:linear-gradient(170deg,#114233,#0A2E23);border-radius:26px;box-shadow:inset 0 -2px 0 var(--gold),0 18px 38px -22px rgba(14,59,46,.6)}
+.panel{border:1px solid rgba(247,243,234,.16);border-radius:22px;min-height:280px}
+.panel::before{height:3px}
+.panel.pn{background:linear-gradient(180deg,#17503E,#0E3B2E)}.panel.pn::before{background:var(--gold)}.panel.pn .psc{color:#F7F3EA}
+.panel.pa{background:linear-gradient(180deg,#F1EAD9,#E4DCC8);color:#16302A}.panel.pa::before{background:#8A6D3B}.panel.pa .psc{color:#16302A}
+.panel .psc{font-family:var(--fd);font-weight:600}
+.panel.pn .dots i{border-color:var(--gold)}.panel.pn .dots i.f{background:var(--gold)}
+.panel.pa .dots i{border-color:#8A6D3B}.panel.pa .dots i.f{background:#8A6D3B}
+.srv{background:rgba(247,243,234,.16)}
+.panel.pa .srv{background:rgba(22,48,42,.1)}
+.sets span{background:rgba(247,243,234,.13)}
+table.sb{background:linear-gradient(160deg,#114233,#0A2E23);box-shadow:inset 0 -2px 0 var(--gold)}
+table.sb tr:first-child td.h{color:#D8BE8A;letter-spacing:.14em;text-transform:uppercase}
+table.sb th{color:#F7F3EA}table.sb tr.n th{color:#F7F3EA}
+table.sb td{color:#B9C9BC}table.sb td.w,table.sb td.cur{color:#F7F3EA}
+table.sb td.pt{background:#C9A45C;color:#16302A;font-family:var(--fd)}
+table.sb .sv{color:var(--ball)}
+.mini{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.mini .mm.n b{color:#0E3B2E}.mini .mm.a b{color:#8A6D3B}
+.bdg{background:var(--soft);color:var(--ink)}
+.bdg.sp{background:#C9A45C;color:#16302A}.bdg.mp{background:#B3402E;color:#fff}
+.bdg.sw,.bdg.tt{background:#0E3B2E;color:#F7F3EA}.bdg.bp{background:#EFE8D8;color:#16302A}
+.bdg.dp{background:var(--ball);color:#16302A}.bdg.win{background:#1E7A4F;color:#fff}
+
+/* scout: fundamentos em verde/areia, resultado com significado */
+.card.ar{border-left:3px solid var(--gold);padding-left:14px;background:var(--card)}
+.card.ar .an span{color:var(--ink);font-family:var(--fd);font-weight:600}
+.ar .an span::before{background:var(--soft);color:#0E3B2E;box-shadow:inset 0 0 0 1px var(--gold);font-family:var(--fd)}
+.rb button{min-height:68px;border-radius:16px;font-size:16px}
+.rb button.r-p{background:#1E7A4F!important;color:#fff;box-shadow:none}
+.rb button.r-n{background:#EFE8D8!important;color:#16302A;box-shadow:inset 0 0 0 1px var(--line)}
+.rb button.r-e{background:#B3402E!important;color:#fff;box-shadow:none}
+.rb button:active{transform:scale(.97);box-shadow:none}
+.pl{border:1.5px solid var(--line);background:var(--card);box-shadow:none;min-height:56px}
+.pl.on.n{background:#0E3B2E;border-color:#0E3B2E;color:#F7F3EA;box-shadow:inset 0 -3px 0 var(--gold)}
+.pl.on.a{background:#EFE8D8;border-color:#8A6D3B;color:#16302A;box-shadow:inset 0 -3px 0 #8A6D3B}
+
+/* turma: categorias em escala de verde até dourado */
+.nv1{background:#93A69A}.nv2{background:#5F7268}.nv3{background:#2E6B52}
+.nv4{background:#0E3B2E}.nv5{background:#8A6D3B}.nv6{background:#C9A45C;color:#16302A}
+.pair .pn{background:#0E3B2E;font-family:var(--fd)}
+.pd{border-radius:20px}.pd b,.pd .md{font-family:var(--fd);font-weight:600}
+.pd.p1{background:linear-gradient(180deg,#D8BE8A,#C9A45C);color:#16302A}
+.pd.p2{background:linear-gradient(180deg,#CFC9B8,#A9A28C)}
+.pd.p3{background:linear-gradient(180deg,#C49A72,#A67C52)}
+
+/* TV do clube */
+#tv{background:radial-gradient(ellipse at 82% -10%,rgba(201,164,92,.22),transparent 48%),linear-gradient(180deg,#0E3B2E,#081F17)}
+#tv th{color:#D8BE8A}#tv th,#tv td{border-color:rgba(201,164,92,.3)}
+#tv .tvt{border:1px solid rgba(247,243,234,.16)}
+#tv .tvt.n{background:linear-gradient(180deg,#17503E,#0E3B2E);border-top-color:var(--gold)}#tv .tvt.n .sc{color:#F7F3EA}
+#tv .tvt.a{background:linear-gradient(180deg,#F1EAD9,#E4DCC8);color:#16302A;border-top-color:#8A6D3B}
+#tv .tvt .nm,#tv .tvt .sc,#tv .tvc,#tv h1{font-family:var(--fd);font-weight:600}
+#tv .tvl>div{background:rgba(247,243,234,.06);border:1px solid rgba(201,164,92,.28)}
+.tvf{background:linear-gradient(150deg,#114233,#0E3B2E);box-shadow:inset 0 -2px 0 var(--gold),var(--sh)}
+.tvf::after{background:radial-gradient(circle,rgba(201,164,92,.35),transparent 65%)}
+.tvf .go{background:#C9A45C;color:#16302A}
+.mp{background:linear-gradient(180deg,#17503E,#0E3B2E);border-top:3px solid var(--gold);color:#F7F3EA;font-family:var(--fd)}
+.mp.b{background:linear-gradient(180deg,#F1EAD9,#E4DCC8);border-top-color:#8A6D3B;color:#16302A}
+.mp.b small{color:#16302A}
+
+/* instalar, manual, perfil, login, modal */
+.inst{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.inst .ii{color:#0E3B2E;background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.stp i{background:var(--soft);color:#0E3B2E;box-shadow:inset 0 0 0 1px var(--gold);font-family:var(--fd)}
+.man details{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.man summary .ci{color:#0E3B2E;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.man .dica{background:var(--soft)}
+.pov{background:linear-gradient(170deg,#F7F3EA,#EFE8D8)}
+.pin h1{font:600 32px/1.08 var(--fd)}
+.pc{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.pc.on{outline:2px solid #0E3B2E}
+.pc .ci{color:#0E3B2E;background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.mb{background:var(--card);border-top:2px solid var(--gold);box-shadow:0 -18px 44px -20px rgba(14,59,46,.5)}
+#login{background:linear-gradient(170deg,#F7F3EA,#EFE8D8)!important}
+#login .lg-logo{background:linear-gradient(150deg,#17503E,#0E3B2E);color:#E9D9B4;box-shadow:inset 0 0 0 1px var(--gold),0 16px 30px -18px rgba(14,59,46,.6)}
+.lg-logo{background:linear-gradient(150deg,#17503E,#0E3B2E);color:#E9D9B4}
+#toast{background:#0E3B2E;color:#F7F3EA;box-shadow:inset 0 -2px 0 var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ajustes de aplicação: vencer cores por seção/fundamento herdadas */
+.hero[data-t]{--hc:#0E3B2E;--hc2:#C9A45C}
+nav button[data-t]{--c:#0E3B2E}
+:root{--a-sq:#0E3B2E;--a-dv:#2E6B52;--a-vo:#5F7268;--a-sm:#8A6D3B;--a-lb:#A67C52;--a-df:#1E7A4F}
+.hh .ph{background-color:#0A2E23}
+.btn.act{background:#0E3B2E;color:#F7F3EA;box-shadow:inset 0 -2px 0 var(--gold)}
+table.sb th,table.sb td{background:transparent}
+table.sb td.pt{background:#C9A45C}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1075,7 +1291,7 @@ function drawTV(){
   const live=tvLive(),T=tvTorneio(),clk=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   let body;
   if(live)body=tvBoard(live);else{const P=tvPages();body=`<div style="flex:1;min-height:0;overflow:hidden">${P[Math.floor(Date.now()/9000)%P.length]}</div>`}
-  const html=`${U.tvAuto?'':'<button class="btn sec sm tvx" onclick="closeTV()">Fechar</button>'}<div class="tvh"><span>${esc((live&&live.evt)||(T&&T.nome)||S.eq.arena||'AREIA SCOUT').toUpperCase()}</span><span>${clk}</span></div>${body}`;
+  const html=`${U.tvAuto?'':'<button class="btn sec sm tvx" onclick="closeTV()">Fechar</button>'}<div class="tvh"><span>${esc((live&&live.evt)||(T&&T.nome)||S.eq.arena||'BT SCOUT').toUpperCase()}</span><span>${clk}</span></div>${body}`;
   if(html!==tvLast){$('#tv').innerHTML=html;tvLast=html}}
 function hashTV(){if(location.hash==='#tv'){U.tvAuto=1;openTV()}else if(U.tvAuto){closeTV()}}
 function tvHelp(){modal('Placar na TV',`<p>Para mostrar o placar na TV, abra o mesmo link do app no navegador da TV (ou de um computador ligado nela) e acrescente <b>#tv</b> no final do endereço.</p><p class="mut">A tela mostra o jogo ao vivo com placar, saque, tempos e set point. Sem jogo ao vivo, alterna classificação, próximos jogos, resultados e palpites.</p><div class="col"><button class="btn full" onclick="closeM();openTV()">Abrir a TV neste aparelho</button></div>`)}
@@ -1382,7 +1598,7 @@ function tRank(){
 /* ---------- duplas ---------- */
 function vDuplas(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Duplas',S.duplas.length+' cadastradas',can('edit')?`<button class="btn lt sm" onclick="editDupla()">${ic('plus',16)}Nova</button>`:'')+
-  (S.duplas.length?S.duplas.map(d=>`<div class="card go" onclick="${can('edit')?`editDupla('${d.id}')`:''}"><div class="grow"><h3>${esc(dn(d.id))}</h3><div class="mut">${esc(d.p1)} · ${esc(d.p2)}</div></div>${can('edit')?'<span class="tag">editar</span>':''}</div>`).join(''):'<div class="card flat mut">Cadastre as duplas: elas valem para o scout, os torneios, o caixa e a Rei da quadra.</div>')}
+  (S.duplas.length?S.duplas.map(d=>`<div class="card go" onclick="${can('edit')?`editDupla('${d.id}')`:''}"><div class="grow"><h3>${esc(dn(d.id))}</h3><div class="mut">${esc(d.p1)} · ${esc(d.p2)}</div></div>${can('edit')?'<span class="tag">editar</span>':''}</div>`).join(''):'<div class="card flat mut">Cadastre as duplas: elas valem para o scout, os torneios, o caixa e o Rei ou Rainha da quadra.</div>')}
 function editDupla(id){const d=id?dup(id):{p1:'',p2:'',nome:''};modal(id?'Editar dupla':'Nova dupla',`<label>Jogador 1<input id="f1" value="${esc(d.p1)}"></label><label>Jogador 2<input id="f2" value="${esc(d.p2)}"></label><label>Nome da dupla (opcional)<input id="f3" value="${esc(d.nome)}"></label><div class="row"><button class="btn" style="flex:1" onclick="saveDupla('${id||''}')">Salvar</button>${id?`<button class="btn dng" onclick="ask('Excluir esta dupla?','delDupla(\\'${id}\\')')">Excluir</button>`:''}</div>`)}
 function saveDupla(id){const p1=v('f1').trim(),p2=v('f2').trim();if(!p1||!p2){toast('Informe os dois jogadores');return}
   if(id){const d=dup(id);Object.assign(d,{p1,p2,nome:v('f3').trim()})}else S.duplas.push({id:uid(),p1,p2,nome:v('f3').trim()});closeM();render()}
@@ -1523,7 +1739,7 @@ function vRei(){const R=S.rei;
   h+=`<div class="card"><h3>Na quadra</h3>${R.court.map((id,i)=>`<div class="row sp" style="margin-top:8px"><b>${esc(dn(id))}</b><button class="btn" onclick="reiWin(${i})">Venceu</button></div>`).join('')}</div>`;
   h+=`<div class="card"><h3>Fila</h3>${R.queue.map((id,i)=>`<div>${i+1}. ${esc(dn(id))}</div>`).join('')||'<span class="mut">Fila vazia</span>'}</div>`;
   const rk=Object.keys(R.wins).sort((a,b)=>R.wins[b]-R.wins[a]);
-  h+=`<h2>Ranking de vitórias</h2><div class="card">${rk.map(id=>`<div class="rowi"><span style="flex:1">${esc(dn(id))}</span><b>${R.wins[id]}</b></div>`).join('')||'<span class="mut">Sem vitórias ainda.</span>'}</div><button class="btn sec sm" onclick="ask('Zerar a Rei da quadra?','S.rei=DEF().rei;render()')">Zerar</button>`;
+  h+=`<h2>Ranking de vitórias</h2><div class="card">${rk.map(id=>`<div class="rowi"><span style="flex:1">${esc(dn(id))}</span><b>${R.wins[id]}</b></div>`).join('')||'<span class="mut">Sem vitórias ainda.</span>'}</div><button class="btn sec sm" onclick="ask('Zerar o Rei ou Rainha da quadra?','S.rei=DEF().rei;render()')">Zerar</button>`;
   return h}
 function reiStart(){const ids=selIds('r');if(ids.length<2){toast('Selecione ao menos 2 duplas');return}S.rei={court:ids.slice(0,2),queue:ids.slice(2),wins:{}};render()}
 function reiWin(i){const R=S.rei,w=R.court[i],l=R.court[1-i];R.wins[w]=(R.wins[w]||0)+1;if(R.queue.length){R.queue.push(l);R.court=[w,R.queue.shift()]}render()}
