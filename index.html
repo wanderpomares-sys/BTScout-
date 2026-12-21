@@ -702,6 +702,36 @@ table.sb td.pt{background:#C9A45C}
 /* logo novo aprovado 21/12: símbolo v2 no login/perfil */
 .lg-logo,#login .lg-logo{background:#072B22 url(icon.svg?v=2) center/cover no-repeat}
 .lg-logo svg{display:none}
+
+/* contraste 21/12: o tema mistura superfícies claras fixas (perfil, login,
+   navegação) com variáveis do modo escuro; sem isto, no celular em modo
+   escuro o título do perfil ficava marfim sobre marfim e os ícones dos
+   perfis verde-escuros sobre verde-escuro. Superfície clara fixa = texto
+   escuro fixo; ícone sobre --soft = --ink (adapta aos dois modos). */
+.pov,#login{color:#16302A;color-scheme:light}
+.pin h1,#login h1,#login h2{color:#0E3B2E}
+.pin .mut,#login .mut,#login label{color:#4E6459}
+.pc{background:#FFFDF8;color:#16302A}
+.pc small{color:#2E463D;opacity:1}
+.pc em{color:#54685D}
+.pc .ci{background:#EFE8D8;color:#0E3B2E}
+#login .card{background:#FFFDF8;color:#16302A}
+#login input,#login select,#login textarea{background:#fff;color:#16302A;border-color:#D8CDB2}
+#login ::placeholder{color:#6B7F73;opacity:1}
+.qa .ci,.mt .ci,.inst .ii,.stp i,.man summary .ci,.steps .rowi::before,.ar .an span::before{color:var(--ink)}
+.mini .mm.n b{color:var(--ink)}
+.mini .mm.a b{color:var(--adv)}
+nav button{color:#54685D}
+nav button.on{color:#0E3B2E}
+nav button.on .ib{background:#EFE8D8}
+.pd{color:#16302A}
+.nv1{color:#16302A}
+.bdg.to{background:var(--adv);color:var(--card)}
+input,select,textarea,.chip{color:var(--ink)}
+.chip.on{color:#F7F3EA}
+::placeholder{color:var(--mut);opacity:1}
+#tv .tvx{opacity:.9}
+.mp small{opacity:.92}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
