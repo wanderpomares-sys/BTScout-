@@ -732,6 +732,20 @@ input,select,textarea,.chip{color:var(--ink)}
 ::placeholder{color:var(--mut);opacity:1}
 #tv .tvx{opacity:.9}
 .mp small{opacity:.92}
+
+/* cards de perfil com presença premium 21/12: verde-garrafa profundo,
+   fio dourado, medalhão marfim/dourado com ícone verde visível */
+.pc{background:linear-gradient(155deg,#17503E 0%,#0E3B2E 55%,#0A2E23 100%);color:#F7F3EA;
+  border:1px solid rgba(201,164,92,.65);border-left:4px solid var(--gold);border-radius:22px;
+  padding:18px 16px;box-shadow:0 16px 30px -18px rgba(10,46,35,.65),inset 0 1px 0 rgba(247,243,234,.14)}
+.pc b{color:#F7F3EA;font-size:20px}
+.pc small{color:#F1EAD9;font-size:14px;opacity:1}
+.pc em{color:#D8CDB2;font-size:12.5px}
+.pc .ci{width:58px;height:58px;border-radius:18px;color:#0E3B2E;
+  background:linear-gradient(150deg,#FFFDF8,#EFE8D8 60%,#E4DCC8);
+  box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 16px -8px rgba(0,0,0,.55)}
+.pc.on{outline:2.5px solid var(--gold);outline-offset:2px}
+.pc:active{transform:scale(.985);filter:brightness(1.15)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
