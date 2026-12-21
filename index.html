@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BT Scout – Beach tennis: placar, scout e turma</title>
-<meta name="claude:search" content="App de beach tennis com placar oficial ponto a ponto (ponto decisivo, tie-break e super tie-break), scout de cada jogador, turma do dia com sorteio de duplas, americano e Super 8, racha da quadra, torneios e placar na TV. Visual Premium "Clube à beira-mar": marfim, verde-garrafa, areia clara e fio dourado.">
+<meta name="claude:search" content="App de beach tennis com placar oficial ponto a ponto (ponto decisivo, tie-break e super tie-break), scout de cada jogador, turma do dia com sorteio de duplas, americano e Super 8, racha da quadra, torneios e placar na TV. Visual Premium "Arena à beira-mar": marfim, verde-garrafa, areia clara e fio dourado.">
 <meta name="description" content="Placar oficial de beach tennis, scout de cada jogador, turma do dia com sorteio de duplas, americano e racha da quadra, torneios e placar na TV. Grátis e sem anúncios.">
 <meta name="theme-color" content="#0E3B2E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* BT Scout — base herdada; o tema vigente "Clube à beira-mar" está no fim deste <style> e manda na apresentação. */
+/* BT Scout — base herdada; o tema vigente "Arena à beira-mar" está no fim deste <style> e manda na apresentação. */
 :root{--bg:#FFF7F0;--card:#FFFFFF;--ink:#2E0A22;--mut:#855B71;--line:#F2E2DA;--soft:#FCEDE6;--sea:#D1106F;--sea-d:#C91265;--onsea:#FFFFFF;--adv:#F2554A;--gold:#D4F531;--ok:#0E9F6E;--bad:#E0384A;--neu:#946B81;--hero:#2E0A22;--court:#E9D3A0;--sh:0 1px 2px rgba(42,11,36,.05),0 8px 24px rgba(42,11,36,.07);
 --fd:'Unbounded','Arial Black',system-ui,sans-serif;--fb:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F0714;--card:#300F21;--ink:#FFEAF5;--mut:#C093AB;--line:#4A1E36;--soft:#3F162C;--sea:#FF7CB6;--sea-d:#FF5BA1;--onsea:#30071A;--adv:#FF7A6E;--ok:#34C98A;--bad:#FF6B7A;--neu:#A87F95;--sh:none;color-scheme:dark}}
@@ -417,7 +417,7 @@ svg.court{max-width:540px}
 #toast{bottom:28px}
 }
 @media (min-width:1400px){.mg{grid-template-columns:repeat(4,1fr)}}
-/* ===== BT Scout: cores por área (substituídas pelo tema Clube à beira-mar no fim) ===== */
+/* ===== BT Scout: cores por área (substituídas pelo tema Arena à beira-mar no fim) ===== */
 :root{--c-scout:#D1106F;--c-treino:#F26B1D;--c-turma:#7A3FF2;--c-torneios:#E39400;--c-caixa:#119A57;--c-mais:#5E6A8C;--c-eventos:#F0543C;--c-palp:#E8366F;--c-rei:#C99300;--c-ag:#0A8FA8;--c-msg:#5B5BE8;--c-eq:#6B7590;--c-duplas:#F27B1A;--c-conta:#0E9F80;--c-placar:#B0125E;--c-tv:#4A1240;
  --a-sq:#D1106F;--a-dv:#7A3FF2;--a-vo:#0A8FA8;--a-sm:#F26B1D;--a-lb:#E39400;--a-df:#119A57;--ball:#D4F531;--plum:#2E0A22}
 h1,h2,h3,.num{letter-spacing:-.01em}
@@ -483,7 +483,7 @@ table.sb.big tr:first-child td.h{font-size:clamp(12px,1.6vw,22px)}table.sb.big .
 .pd.p1{order:2;background:linear-gradient(180deg,#F2B705,#C98A00);min-height:150px;color:#2A0B24}.pd.p2{order:1;background:linear-gradient(180deg,#A9A2B8,#7E7690);min-height:120px}.pd.p3{order:3;background:linear-gradient(180deg,#E58A4E,#B45A22);min-height:100px}
 .lg-logo{width:84px;height:84px;margin:0 auto 6px;border-radius:26px;display:grid;place-items:center;color:var(--plum);background:radial-gradient(circle at 35% 30%,#F6FFB8,var(--ball) 60%,#9DBA10)}
 /* ============================================================
-   BT Scout — Tema Premium "Clube à beira-mar" (v8)
+   BT Scout — Tema Premium "Arena à beira-mar" (v8)
    Aplicar: colar este bloco no FIM do <style> do index.html,
    trocar o link de fontes por Fraunces + Plus Jakarta Sans e
    theme-color para #0E3B2E. Nenhuma função é alterada: é só
@@ -528,7 +528,7 @@ h2::before{width:22px;height:2px;border-radius:2px;background:var(--gold);box-sh
 .num,.tile b,.psc,.mini .mm b,.lg .res,.hl b,.mt b,.pc b,.inst b,.man summary{font-family:var(--fd);font-weight:600;font-variation-settings:normal}
 .mut,.sm{color:var(--mut)}
 
-/* cabeçalho de clube: verde-garrafa, fio dourado, linhas finas da quadra */
+/* cabeçalho da arena: verde-garrafa, fio dourado, linhas finas da quadra */
 .hero{--hc:#0E3B2E;--hc2:#C9A45C;color:#F7F3EA;border-radius:0 0 28px 28px;
   background:linear-gradient(160deg,#114233 0%,#0E3B2E 58%,#0A2E23 100%);
   box-shadow:inset 0 -2px 0 var(--gold),0 14px 30px -20px rgba(14,59,46,.55)}
@@ -657,7 +657,7 @@ table.sb .sv{color:var(--ball)}
 .pd.p2{background:linear-gradient(180deg,#CFC9B8,#A9A28C)}
 .pd.p3{background:linear-gradient(180deg,#C49A72,#A67C52)}
 
-/* TV do clube */
+/* TV da arena */
 #tv{background:radial-gradient(ellipse at 82% -10%,rgba(201,164,92,.22),transparent 48%),linear-gradient(180deg,#0E3B2E,#081F17)}
 #tv th{color:#D8BE8A}#tv th,#tv td{border-color:rgba(201,164,92,.3)}
 #tv .tvt{border:1px solid rgba(247,243,234,.16)}
