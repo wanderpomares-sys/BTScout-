@@ -1721,11 +1721,11 @@ const lgMsg=(t,bad)=>{const e=$('#lg_m');if(e){e.textContent=t;e.style.color=bad
 async function lgEntrar(){const e=v('lg_e').trim(),s=v('lg_s');if(!e||!s){lgMsg('Informe e-mail e senha',1);return}
   lgMsg('Entrando...');const r=await CL.sb.auth.signInWithPassword({email:e,password:s});if(r.error)lgMsg(cErr(r.error),1)}
 async function lgCriar(){const e=v('lg_e').trim(),s=v('lg_s'),n=v('lg_n').trim();if(!n){lgMsg('Informe seu nome',1);return}if(!e||s.length<6){lgMsg('Informe e-mail e uma senha de 6 ou mais caracteres',1);return}
-  lgMsg('Criando conta...');const r=await CL.sb.auth.signUp({email:e,password:s,options:{data:{nome:n},emailRedirectTo:location.origin}});
+  lgMsg('Criando conta...');const r=await CL.sb.auth.signUp({email:e,password:s,options:{data:{nome:n},emailRedirectTo:location.origin+location.pathname}});
   if(r.error){lgMsg(cErr(r.error),1);return}if(!r.data.session)lgMsg('Enviamos um e-mail para '+e+'. Confirme nele e volte aqui para entrar.')}
 async function lgReset(){const e=v('lg_e').trim();if(!e){lgMsg('Informe o e-mail para receber o link',1);return}
-  const r=await CL.sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin});lgMsg(r.error?cErr(r.error):'Se o e-mail existir, enviamos o link para criar nova senha.',!!r.error)}
-async function lgGoogle(){const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(r.error)lgMsg(cErr(r.error),1)}
+  const r=await CL.sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});lgMsg(r.error?cErr(r.error):'Se o e-mail existir, enviamos o link para criar nova senha.',!!r.error)}
+async function lgGoogle(){const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)lgMsg(cErr(r.error),1)}
 function lgPular(){try{localStorage.setItem('bt_skip','1')}catch(e){}hideLogin()}
 function novaSenha(){hideLogin();modal('Nova senha',`<label style="margin-top:0">Nova senha<input id="ns" type="password" autocomplete="new-password"></label><button class="btn full" style="margin-top:10px" onclick="salvarSenha()">Salvar senha</button>`)}
 async function salvarSenha(){const s=v('ns');if(s.length<6){toast('Use 6 ou mais caracteres');return}const r=await CL.sb.auth.updateUser({password:s});if(r.error)toast(cErr(r.error));else{closeM();toast('Senha alterada')}}
