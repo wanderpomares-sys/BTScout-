@@ -8,16 +8,16 @@
 <meta name="description" content="Placar oficial de beach tennis, scout de cada jogador, turma do dia com sorteio de duplas, americano e racha da quadra, torneios e placar na TV. Grátis e sem anúncios.">
 <meta name="theme-color" content="#0E3B2E">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BT Scout"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BT Scout"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="BT Scout – Beach tennis: placar, scout e turma">
 <meta property="og:description" content="Placar oficial, scout de cada jogador, americano, sorteio de duplas e racha da quadra. Grátis e sem anúncios.">
 <meta property="og:url" content="https://wanderpomares-sys.github.io/BTScout-/">
-<meta property="og:image" content="https://wanderpomares-sys.github.io/BTScout-/og.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jogadora de beach tennis dando um smash ao pôr do sol, com o nome BT Scout">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BT Scout – Beach tennis"><meta name="twitter:description" content="Placar oficial, scout, americano e racha da quadra."><meta name="twitter:image" content="https://wanderpomares-sys.github.io/BTScout-/og.jpg?v=1">
+<meta property="og:image" content="https://wanderpomares-sys.github.io/BTScout-/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dupla mista de beach tennis em quadra de areia de arena, com o logo BT Scout e o texto Placar, scout e turma do dia">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BT Scout – Beach tennis"><meta name="twitter:description" content="Placar oficial, scout, americano e racha da quadra."><meta name="twitter:image" content="https://wanderpomares-sys.github.io/BTScout-/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -699,6 +699,9 @@ nav button[data-t]{--c:#0E3B2E}
 .btn.act{background:#0E3B2E;color:#F7F3EA;box-shadow:inset 0 -2px 0 var(--gold)}
 table.sb th,table.sb td{background:transparent}
 table.sb td.pt{background:#C9A45C}
+/* logo novo aprovado 21/12: símbolo v2 no login/perfil */
+.lg-logo,#login .lg-logo{background:#072B22 url(icon.svg?v=2) center/cover no-repeat}
+.lg-logo svg{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1819,7 +1822,7 @@ function instModal(){
     :isIOS()
     ?`<div class="stp"><i>1</i><div>No <b>Safari</b>, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).</div></div><div class="stp"><i>2</i><div>Role e toque em <b>Adicionar à Tela de Início</b>.</div></div><div class="stp"><i>3</i><div>Toque em <b>Adicionar</b>. O ícone do BT Scout aparece na sua tela.</div></div>`
     :`<div class="stp"><i>1</i><div>No <b>Chrome</b>, toque no menu <b>⋮</b> (três pontinhos, no canto de cima).</div></div><div class="stp"><i>2</i><div>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</div></div><div class="stp"><i>3</i><div>Confirme. O ícone do BT Scout aparece na sua tela.</div></div>`;
-  modal('Instalar o BT Scout',`<div class="row" style="gap:14px;align-items:center;margin-bottom:8px"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(209,16,111,.28)" onerror="this.style.display='none'"><div class="mut">Fica na tela do celular como um app de verdade.</div></div>
+  modal('Instalar o BT Scout',`<div class="row" style="gap:14px;align-items:center;margin-bottom:8px"><img src="icon.svg?v=2" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(209,16,111,.28)" onerror="this.style.display='none'"><div class="mut">Fica na tela do celular como um app de verdade.</div></div>
   <div class="card flat" style="margin:8px 0">• Abre em tela cheia, sem barra do navegador<br>• Funciona mesmo sem internet na quadra<br>• Atualiza sozinho quando há novidade</div>
   ${DIP?`<button class="btn full" onclick="instalar()">${ic('dl',18)} Instalar agora</button>`:passos}
   <button class="btn sec full" style="margin-top:8px" onclick="closeM()">Agora não</button>`)}
@@ -1863,7 +1866,7 @@ const ROLES={
 function perfilPicker(){
   const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
   el.className='pov';
-  el.innerHTML=`<div class="pin"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(209,16,111,.28)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>
+  el.innerHTML=`<div class="pin"><img src="icon.svg?v=2" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(209,16,111,.28)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>
   ${Object.entries(ROLES).map(([k,r])=>`<button class="pc ${ROLE_SET&&ROLE===k?'on':''}" style="--c:${r.c}" onclick="escolherPerfil('${k}')"><span class="ci">${ic(r.i,26)}</span><span style="flex:1;min-width:0"><b>${r.n}</b><small>${r.d}</small><em>${r.v}</em></span></button>`).join('')}
   ${ROLE_SET?`<button class="btn sec full" style="margin-top:6px" onclick="document.getElementById('perfilov').remove()">Cancelar</button>`:''}</div>`}
 function escolherPerfil(k){
