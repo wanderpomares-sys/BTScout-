@@ -746,6 +746,18 @@ input,select,textarea,.chip{color:var(--ink)}
   box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 16px -8px rgba(0,0,0,.55)}
 .pc.on{outline:2.5px solid var(--gold);outline-offset:2px}
 .pc:active{transform:scale(.985);filter:brightness(1.15)}
+
+/* desktop/notebook 21/12: largura aproveitada, navegação lateral (já na
+   base), sem faixa de celular e sem instalar no desktop */
+@media (min-width:900px){
+  .hh{min-height:360px}
+  .hh h1{font-size:64px}
+  .hh h1 br{display:none}
+  .pin{max-width:980px;padding-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .pin>*{grid-column:1/-1}
+  .pin .pc{grid-column:auto;margin:0;height:100%}
+  .inst{display:none!important}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1069,7 +1081,7 @@ function vScout(){
   const ls=U.live&&getS(U.live);
   if(ls&&!ls.del)return vLive(ls);
   const all=SS(),done=all.filter(s=>s.fim),tec=(S.eq.tec||'').split(' ')[0];
-  let h=`<div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>BT<br>Scout</h1><div class="ar">${esc(S.eq.arena||'Beach tennis: placar, scout e turma')} · ${syncLabel()}</div></div>
+  let h=`<div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>BT <br>Scout</h1><div class="ar">${esc(S.eq.arena||'Beach tennis: placar, scout e turma')} · ${syncLabel()}</div></div>
   <div class="ct">${can('scout')?`<button class="btn gold" style="flex:1" onclick="newSess()">${ic('plus',20)}Novo jogo ou treino</button>`:''}<button class="btn tvb" onclick="tvHelp()" aria-label="Placar na TV">${ic('tv',20)}</button></div></div>`;
   h+=instCard();
   all.filter(s=>!s.fim).forEach(s=>{const st=s.tipo==='jogo'?tstate(s):null;h+=`<div class="live"><span class="dot"></span><div class="grow" style="flex:1"><b>Ao vivo</b><div style="opacity:.8;font-size:14px">${s.tipo==='jogo'?'Jogo':'Treino'} · ${esc(dnS(s))}${s.adv?' × '+esc(s.adv):''}${st?' · '+[...st.sets.map(setTxt),st.ga+'-'+st.gb].join(' '):''}</div></div><button class="btn gold sm" onclick="U.live='${s.id}';U.pl='a';render()">Retomar</button></div>`});
