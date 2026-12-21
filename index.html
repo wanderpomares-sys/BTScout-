@@ -763,7 +763,7 @@ input,select,textarea,.chip{color:var(--ink)}
    Mesmo padrão visual/layout do Areia Scout, mudando só as localizações
    das cores: CTA terracota fosca, painéis verde-garrafa x terracota,
    tints de areia/bronze/verde, fundo areia clara, nav ativa verde.
-   Sem mar, sem praia, sem clube, sem limão fosforescente, sem terno. */
+   Arena de areia urbana, sem neon e sem terno. */
 :root{--bg:#F6F0E2;--card:#FFFFFF;--ink:#17352B;--mut:#5F6F66;--line:#E7DCC4;--soft:#EFE7D4;
 --sea:#1F5C46;--sea-d:#17452F;--onsea:#fff;--adv:#B4552D;--gold:#B98A4E;--ball:#E9DCC0;--plum:#17352B;
 --ok:#1E7A4F;--bad:#B3402E;--neu:#8A968E;--hero:#122C24;--court:#E9D3A0;
@@ -1034,6 +1034,166 @@ nav{left:16px;right:auto;top:16px;bottom:16px;width:84px;max-width:none;margin:0
 :root[data-theme="dark"] .pc:nth-of-type(4){background:#2C2A20}
 :root[data-theme="dark"] .pc .ci{background:rgba(255,255,255,.12)!important;color:#E9DCC0}
 :root[data-theme="dark"] .pc small{color:#C4D0C6}:root[data-theme="dark"] .pc em{color:#93A69A}
+
+/* ===== BT Scout — pastel + peças 3D + ciência + telas compactas (21/12/2026) =====
+   Aprovado pelo Wanderson (“muuuito melhor”): cada fundamento com UMA cor
+   pastel fixa no app inteiro, peças 3D leves em CSS, mais cor sem gritar.
+   Correções dele na mesma rodada: telas compactas (essencial primeiro,
+   detalhe em abas/dobráveis), barra inferior sem cobrir conteúdo e ritmo
+   visual — cards escuros ao longo da tela, não só o cabeçalho.
+   Arena de areia urbana, sem neon e sem terno. */
+:root{--saque:#E8A183;--saque-d:#9A4A26;--devolucao:#9DB8D9;--devolucao-d:#3D6391;
+--voleio:#8FC1A5;--voleio-d:#1F5C46;--smash:#E5C878;--smash-d:#8A6420;
+--gancho:#C4A3C7;--gancho-d:#6E4A7A;--bloqueio:#8FC3C9;--bloqueio-d:#256F7A;
+--lob:#E3A7A7;--lob-d:#9A4A4A;--defesa:#B5C48C;--defesa-d:#5A6B34;
+--c-scout:#1F5C46;--c-treino:#9A4A26;--c-turma:#3D6391;--c-torneios:#6E4A7A;
+--c-caixa:#256F7A;--c-mais:#5A6B34;--c-eventos:#9A4A4A;--c-palp:#8A6420;
+--c-rei:#8A6420;--c-ag:#256F7A;--c-msg:#3D6391;--c-eq:#4E5A61;
+--c-duplas:#9A4A26;--c-conta:#1F5C46;--c-placar:#17452F;--c-tv:#122C24}
+/* compacto: menos rolagem, blocos enxutos */
+#app{padding-bottom:calc(172px + env(safe-area-inset-bottom))}
+h2{margin:18px 2px 9px;font-size:18px}
+.card{padding:14px}
+.hh{min-height:296px}
+.qa{gap:9px}.qa button{min-height:88px;padding:10px 2px 9px}
+.mt{min-height:104px;padding:13px 13px 12px}
+.tile{padding:9px 7px}.tile b{font-size:26px}
+.rowi{padding-top:8px;padding-bottom:8px}
+details.fold{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:4px 14px;margin:10px 0}
+details.fold>summary{cursor:pointer;font-weight:800;padding:11px 0;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▾";float:right;color:var(--mut)}
+details.fold[open]>summary::after{content:"▴"}
+/* barra inferior: opaca, conteúdo desvanece atrás, nunca cobre o fim */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,transparent,var(--bg) 72%);pointer-events:none;z-index:4}
+nav{z-index:6;background:#FFFFFF;bottom:calc(10px + env(safe-area-inset-bottom))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:#1A2B24}}
+:root[data-theme="dark"] nav{background:#1A2B24}
+.mb{max-height:94dvh;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.pin{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#orientador{bottom:calc(104px + env(safe-area-inset-bottom))}
+#ori-btn{bottom:calc(104px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+/* peça 3D: bola pastel no hero */
+.ball3d{position:absolute;right:14px;top:26px;width:76px;height:76px;z-index:1;
+ filter:drop-shadow(0 18px 16px rgba(0,0,0,.45));transform:rotate(-14deg);pointer-events:none}
+.ball-shadow{position:absolute;right:30px;top:112px;width:62px;height:12px;border-radius:50%;z-index:1;
+ background:radial-gradient(ellipse,rgba(0,0,0,.4),transparent 70%);pointer-events:none}
+/* atalhos pastel com medalhão 3D; rótulo escuro nos dois modos */
+.qa button{color:#17352B}
+.qa button:nth-child(1){background:#DCE9DB}.qa button:nth-child(2){background:#F6DFD8}
+.qa button:nth-child(3){background:#DCE7F2}.qa button:nth-child(4){background:#E7DEF0}
+.qa .ci,.mt .ci{border-radius:50%;color:#17352B;
+ background:radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--c) 34%,#fff) 58%,var(--c));
+ box-shadow:inset -5px -7px 10px rgba(0,0,0,.16),inset 4px 5px 8px rgba(255,255,255,.7),0 8px 12px -6px rgba(18,44,36,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qa button{color:#17352B}
+:root:not([data-theme="light"]) .qa button:nth-child(1){background:#DCE9DB}
+:root:not([data-theme="light"]) .qa button:nth-child(2){background:#F6DFD8}
+:root:not([data-theme="light"]) .qa button:nth-child(3){background:#DCE7F2}
+:root:not([data-theme="light"]) .qa button:nth-child(4){background:#E7DEF0}
+:root:not([data-theme="light"]) .qa .ci{color:#17352B}}
+:root[data-theme="dark"] .qa button{color:#17352B}
+:root[data-theme="dark"] .qa button:nth-child(1){background:#DCE9DB}
+:root[data-theme="dark"] .qa button:nth-child(2){background:#F6DFD8}
+:root[data-theme="dark"] .qa button:nth-child(3){background:#DCE7F2}
+:root[data-theme="dark"] .qa button:nth-child(4){background:#E7DEF0}
+:root[data-theme="dark"] .qa .ci{color:#17352B}
+/* tiles e destaques: pastel + um escuro por fileira (ritmo, sem monotonia) */
+.tiles .tile:nth-child(3n+1){background:linear-gradient(160deg,#DCE9DB,#EFF4EC);color:#17352B}
+.tiles .tile:nth-child(3n+2){background:linear-gradient(160deg,#F6DFD8,#FBEEE7);color:#17352B}
+.tiles .tile:nth-child(3n){background:linear-gradient(160deg,#256B50,#17452F);color:#F3EFE2}
+.tiles .tile:nth-child(3n) span{color:rgba(243,239,226,.82)}
+.tiles .tile b{color:inherit}.tiles .tile span{color:#43534B}
+.hl div:nth-child(1){background:linear-gradient(160deg,#8A6420,#6E4E16);color:#FFF6DE}
+.hl div:nth-child(2){background:linear-gradient(160deg,#DCE7F2,#EEF3FA);color:#17352B}
+.hl div:nth-child(3){background:linear-gradient(160deg,#9A4A4A,#743434);color:#FDECEC}
+.hl div small,.hl div em{color:inherit;opacity:.85}
+.card.ult{background:linear-gradient(160deg,#BE5F36,#8F3E1F);color:#FFF3EA}
+.card.ult .mut,.card.ult .dt{color:rgba(255,243,234,.85)}.card.ult .up{color:#CDE3D2}.card.ult .dn{color:#F3C1B2}
+.card.darkg{background:linear-gradient(160deg,#256B50,#122C24);color:#F3EFE2}
+.card.darkg .mut,.card.darkg small{color:rgba(243,239,226,.82)}
+.card.darkb{background:linear-gradient(160deg,#3D6391,#27425F);color:#EDF3FA}
+.card.darkb .mut,.card.darkb small{color:rgba(237,243,250,.85)}
+.card.darkg a,.card.darkb a{color:#F0D98C}
+/* barras por fundamento: cor fixa, relevo 3D */
+.bar{height:15px;border-radius:99px;background:#EFE7D4;box-shadow:inset 0 2px 4px rgba(18,44,36,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar{background:#24382F}}
+:root[data-theme="dark"] .bar{background:#24382F}
+.bar i{border-radius:99px}
+.bar i.p{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),var(--p);
+ box-shadow:inset 0 -3px 5px rgba(0,0,0,.14);border:1px solid var(--d)}
+.bar i.n{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),#D8CFBB}
+.bar i.e{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),var(--d)}
+.dot3d{flex:none;width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:-3px;
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--p) 55%,var(--d));
+ box-shadow:inset -3px -4px 6px rgba(0,0,0,.18),0 3px 5px -2px rgba(18,44,36,.45)}
+.frow{margin-top:9px}.frow .vl{font-weight:800;color:var(--d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .frow .vl{color:var(--p)}}
+:root[data-theme="dark"] .frow .vl{color:var(--p)}
+.pb{border-top:5px solid var(--d,#1F5C46)}
+.pb.darkcard{background:linear-gradient(160deg,#1B4638,#122C24);color:#F3EFE2}
+.pb.darkcard .mut,.pb.darkcard .dt{color:rgba(243,239,226,.8)}
+.pb.darkcard .bar{background:#24382F}.pb.darkcard .frow .vl{color:var(--p)}
+.pb.darkcard .tag{background:rgba(255,255,255,.14);color:#F3EFE2}.pb.darkcard .up{color:#8FC1A5}.pb.darkcard .dn{color:#F3C1B2}
+.card.pastelb{background:linear-gradient(160deg,#DCE7F2,#EEF3FA);color:#17352B}.card.pastelb .mut{color:#43534B}
+.remind input[type=file]{max-width:100%;font-size:13px;padding:8px}
+/* scout ao vivo compacto: fundamentos em grade */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.acts .card.ar{margin:0;padding:10px;border-left:5px solid var(--d);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--p) 42%,var(--card)),var(--card))}
+.acts .an{margin-bottom:7px}.acts .an span{font-size:15.5px}
+.acts .an span::before{background:radial-gradient(circle at 32% 26%,#fff,var(--p) 55%,var(--d));
+ color:#17352B;box-shadow:inset -4px -5px 8px rgba(0,0,0,.16),0 5px 9px -5px rgba(18,44,36,.5)}
+.rb{display:flex;gap:6px}.rb button{flex:1;min-height:46px;border-radius:13px;font-weight:700;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 2px}
+.rb button small{font-size:11px;opacity:.75}
+.rb button.r-p{background:#CDE3D2!important;color:#1F5C46;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #8FC1A5}
+.rb button.r-n{background:#EFE7D4!important;color:#17352B;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #D8CFBB}
+.rb button.r-e{background:#F3C1B2!important;color:#8F2F22;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #E3A7A7}
+.prog{height:12px;border-radius:99px;box-shadow:inset 0 2px 4px rgba(18,44,36,.14)}
+.prog i{border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0) 55%),var(--p,#8FC1A5)}
+/* selos, categorias e tags pastel */
+.bdg{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 7px -4px rgba(18,44,36,.5)}
+.bdg.dp{background:#E0CBE3;color:#6E4A7A}.bdg.bp{background:#BFD2EA;color:#3D6391}
+.bdg.sp{background:#F0D98C;color:#8A6420}.bdg.mp{background:#F3C1B2;color:#8F2F22}
+.bdg.tt{background:#BFE0E2;color:#256F7A}.bdg.sw{background:#CDE3D2;color:#1F5C46}
+.bdg.win{background:#CDE3D2;color:#1F5C46}
+.live .dot{background:#E8A183;box-shadow:0 0 0 4px rgba(232,161,131,.3)}
+.tag.ok{background:#CDE3D2;color:#1F5C46}.tag.bad{background:#F3C1B2;color:#8F2F22}
+.tag.gold{background:#F0D98C;color:#8A6420}
+.nv{color:#17352B;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.nv1{background:#DDE3E6;color:#4E5A61}.nv2{background:#D8E2BC;color:#5A6B34}
+.nv3{background:#BFE0E2;color:#256F7A}.nv4{background:#BFD2EA;color:#3D6391}
+.nv5{background:#E0CBE3;color:#6E4A7A}.nv6{background:#F0D98C;color:#8A6420}
+/* pódio 3D pastel */
+.pd{box-shadow:inset 0 -10px 16px rgba(0,0,0,.13),inset 6px 0 10px rgba(255,255,255,.35),0 12px 18px -12px rgba(18,44,36,.55)}
+.pd.p1{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0) 40%),#F0D98C;color:#8A6420}
+.pd.p2{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0) 40%),#D9DEE2;color:#5A666E}
+.pd.p3{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0) 40%),#E3B08D;color:#8A5326}
+.champ-row .pos{background:radial-gradient(circle at 32% 26%,#fff,#F0D98C 55%,#8A6420);color:#8A6420;
+ box-shadow:inset -4px -5px 8px rgba(0,0,0,.16),0 6px 10px -6px rgba(0,0,0,.5)}
+/* Mais: tiles pastel com um escuro a cada três */
+.mt{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card))}
+.mg .mt:nth-child(3n){background:linear-gradient(160deg,#256B50,#17452F);color:#F3EFE2}
+.mg .mt:nth-child(3n) .sb{color:rgba(243,239,226,.82)}
+.pc:nth-of-type(1){background:linear-gradient(160deg,#DCE9DB,#EFF4EC)}
+.pc:nth-of-type(2){background:linear-gradient(160deg,#F1E4C8,#FAF3E2)}
+.pc:nth-of-type(3){background:linear-gradient(160deg,#F6DFD8,#FBEEE7)}
+.pc:nth-of-type(4){background:linear-gradient(160deg,#DCE7F2,#EEF3FA)}
+/* ciência: chips de carga e fontes */
+.loadchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.loadchips span{background:rgba(255,255,255,.14);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px}
+.src{padding:11px 0;border-bottom:1px solid var(--line)}.src:last-child{border-bottom:0}
+.src a{font-weight:700}
+@media(min-width:900px){
+ #app{padding-bottom:64px}body::after{display:none}
+ .hh{min-height:400px}.ball3d{width:118px;height:118px;right:56px;top:42px}
+ .ball-shadow{right:82px;top:172px;width:88px}
+ .acts{grid-template-columns:repeat(4,1fr)}
+ nav{bottom:16px}
+ #orientador{bottom:24px}#ori-btn{bottom:24px}#toast{bottom:28px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1126,7 +1286,7 @@ function render(){
 function rerender(){if($('#modal').innerHTML)return;render();if(U.tv)drawTV()}
 const chips=(arr,key,cur,extra)=>arr.map(([k,n])=>`<button class="chip ${cur===k?'on':''}" onclick="U['${key}']='${k}';${extra||''}render()">${n}</button>`).join(' ');
 const seg=(arr,key,cur)=>`<div class="seg" role="tablist">${arr.map(([k,n])=>`<button role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}" onclick="U['${key}']='${k}';render()">${n}</button>`).join('')}</div>`;
-const HT={turma:['users','turma'],scout:['chart','scout'],torneios:['trophy','torneios'],eventos:['party','eventos'],caixa:['wallet','caixa'],mais:['grid','mais'],duplas:['users'],apostas:['ticket'],rei:['crown'],ag:['cal'],msg:['chat'],eq:['gear'],carreira:['chart'],manual:['book']};
+const HT={turma:['users','turma'],scout:['chart','scout'],torneios:['trophy','torneios'],eventos:['party','eventos'],caixa:['wallet','caixa'],mais:['grid','mais'],duplas:['users'],apostas:['ticket'],rei:['crown'],ag:['cal'],msg:['chat'],eq:['gear'],carreira:['chart'],manual:['book'],ciencia:['chart']};
 const heroT=()=>(U.tab==='mais'&&U.sub&&HT[U.sub])?U.sub:(HT[U.tab]?U.tab:'scout');
 const hero=(t,sub,right)=>{const k=heroT(),ico=HT[k][0];return`<div class="hero" data-t="${k}"><div class="row sp"><div class="hrow"><span class="hi">${ic(ico,24)}</span><h1>${t}</h1></div>${right||''}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`}
 const backBtn=(code,label)=>`<button class="btn sec sm" style="margin:0 0 8px" onclick="${code}">${ic('back',16)}${label||'Voltar'}</button>`;
@@ -1186,15 +1346,17 @@ async function initSync(){
   }catch(e){DB=null}}
 /* ---------- modelo de estatísticas do beach tennis ---------- */
 const ACTS=[
- {k:'sq',n:'Saque',r:['Ace','Em jogo','Erro']},
- {k:'dv',n:'Devolução',r:['Winner','Em jogo','Erro']},
- {k:'vo',n:'Voleio',r:['Winner','Em jogo','Erro']},
- {k:'sm',n:'Smash',r:['Winner','Defendido','Erro']},
- {k:'lb',n:'Lob e deixadinha',r:['Winner','Em jogo','Erro']},
- {k:'df',n:'Defesa',r:['Recuperou','Bola fácil','Erro']}];
+ {k:'sq',n:'Saque',r:['Ace','Em jogo','Erro'],p:'#E8A183',d:'#9A4A26'},
+ {k:'dv',n:'Devolução',r:['Winner','Em jogo','Erro'],p:'#9DB8D9',d:'#3D6391'},
+ {k:'vo',n:'Voleio',r:['Winner','Em jogo','Erro'],p:'#8FC1A5',d:'#1F5C46'},
+ {k:'sm',n:'Smash',r:['Winner','Defendido','Erro'],p:'#E5C878',d:'#8A6420'},
+ {k:'gh',n:'Gancho',r:['Winner','Em jogo','Erro'],p:'#C4A3C7',d:'#6E4A7A'},
+ {k:'bl',n:'Bloqueio',r:['Winner','Em jogo','Erro'],p:'#8FC3C9',d:'#256F7A'},
+ {k:'lb',n:'Lob e deixadinha',r:['Winner','Em jogo','Erro'],p:'#E3A7A7',d:'#9A4A4A'},
+ {k:'df',n:'Defesa',r:['Recuperou','Bola fácil','Erro'],p:'#B5C48C',d:'#5A6B34'}];
 const RK=['p','n','e'];
-const WINAC=['sq','dv','vo','sm','lb'];
-const DET={sq:['Por cima','Com efeito','Por baixo'],dv:['Cruzada','Paralela','No meio','Lob'],vo:['Cruzado','Paralelo','No meio','Bate-pronto'],sm:['Cruzado','Paralelo','No corpo','Gancho'],lb:['Lob','Deixadinha'],df:[]};
+const WINAC=['sq','dv','vo','sm','gh','bl','lb'];
+const DET={sq:['Por cima','Com efeito','Por baixo'],dv:['Cruzada','Paralela','No meio','Lob'],vo:['Cruzado','Paralelo','No meio','Bate-pronto'],sm:['Cruzado','Paralelo','No corpo'],gh:['Cruzado','Paralelo','No corpo'],bl:['No centro','Na paralela','Na cruzada'],lb:['Lob','Deixadinha'],df:[]};
 const NOEFF=['srv'];
 function detOpts(e){if(e.r==='e')return['Rede','Fora no fundo','Fora na lateral'];return DET[e.ac]||[]}
 const isOpp=e=>e.pl==='c'||e.pl==='d';
@@ -1244,8 +1406,8 @@ function afterSet(st){
   if(st.F.stb&&st.sets.length===st.F.sets-1){st.tb=st.F.stb;st.stb=1;st.tbp=0}}
 function applyPt(st,w,id){
   if(st.end)return st;
-  const sv=srvNow(st),f0=flipN(st)%2,dec=!st.tb&&st.pa===3&&st.pb===3;
-  st.P.push({srv:sv[0],sp:sv[1],w,set:st.sets.length+1,dec,tb:!!st.tb,id});
+  const sv=srvNow(st),f0=flipN(st)%2,dec=!st.tb&&st.pa===3&&st.pb===3,bp=!st.tb&&(sv[0]==='n'?st.pb:st.pa)===3;
+  st.P.push({srv:sv[0],sp:sv[1],w,set:st.sets.length+1,dec,bp,tb:!!st.tb,id});
   if(dec){st.dec.t++;if(w==='n')st.dec.w++}
   if(w==='n')st.pa++;else st.pb++;
   if(st.tb){st.tbp++;
@@ -1293,9 +1455,10 @@ function badgeHtml(s,tv){
   return B.map(([c,t])=>`<span class="bdg ${c}">${t}</span>`).join('')}
 function rally(s){const st=tstate(s),sv=srvNow(st);return{st,team:sv[0],sp:sv[1]}}
 function tAgg(list){
-  const t={sv:{w:0,t:0},rt:{w:0,t:0},hold:{w:0,t:0},brk:{w:0,t:0},dec:{w:0,t:0},bySp:{}};
+  const t={sv:{w:0,t:0},rt:{w:0,t:0},hold:{w:0,t:0},brk:{w:0,t:0},dec:{w:0,t:0},bps:{w:0,t:0},bpc:{w:0,t:0},bySp:{}};
   list.forEach(s=>{if(s.tipo!=='jogo')return;const st=tstate(s);
     st.P.forEach(p=>{const o=p.srv==='n'?t.sv:t.rt;o.t++;if(p.w==='n')o.w++;
+      if(p.bp){const o=p.srv==='n'?t.bps:t.bpc;o.t++;if(p.w==='n')o.w++}
       if(p.srv==='n'){const nm=pname(s,p.sp),q=t.bySp[nm]=t.bySp[nm]||{w:0,t:0};q.t++;if(p.w==='n')q.w++}});
     st.G.forEach(g=>{if(g.tb)return;const o=g.srv==='n'?t.hold:t.brk;o.t++;if(g.w==='n')o.w++});
     t.dec.w+=st.dec.w;t.dec.t+=st.dec.t});
@@ -1305,21 +1468,21 @@ const pcT=o=>o.t?pc(o.w,o.t)+'%':'–';
 norm();
 
 /* ---------- componentes visuais ---------- */
-function bar(o){const t=o.p+o.n+o.e;if(!t)return'<div class="bar"></div>';return`<div class="bar"><i style="width:${o.p/t*100}%;background:var(--ok)"></i><i style="width:${o.n/t*100}%;background:var(--neu)"></i><i style="width:${o.e/t*100}%;background:var(--bad)"></i></div>`}
+function bar(o,c){const t=o.p+o.n+o.e;if(!t)return'<div class="bar"></div>';return`<div class="bar" style="--p:${c?c.p:'#8FC1A5'};--d:${c?c.d:'#1F5C46'}"><i class="p" style="width:${o.p/t*100}%"></i><i class="n" style="width:${o.n/t*100}%"></i><i class="e" style="width:${o.e/t*100}%"></i></div>`}
 const avgRt=o=>o&&o.rn?(o.rs/o.rn).toFixed(2).replace('.',','):'–';
 const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-function playerBlock(nm,A){
+function playerBlock(nm,A,idx){
   const tot={p:0,n:0,e:0};ACTS.forEach(c=>{const o=A[c.k];if(o){tot.p+=o.p;tot.n+=o.n;tot.e+=o.e}});
   const t=tot.p+tot.n+tot.e,ef=pc(tot.p-tot.e,t),w=winsOf(A),nf=enf(A);
-  return`<div class="card"><div class="row sp"><h3 style="margin:0">${esc(nm)}</h3><span class="tag ${ef>=0?'ok':'bad'}">${t} ações · efic. ${sgn(ef)}%</span></div><div class="wv"><span class="up"><b>${w}</b> winners</span><span class="dn"><b>${nf}</b> erros não forçados</span><span><b>${sgn(w-nf)}</b> saldo</span></div>`+
-  ACTS.map(c=>{const o=A[c.k]||{p:0,n:0,e:0,d:{}},dd=Object.entries(o.d||{});return`<div style="margin-top:10px"><div class="row sp sm"><b>${c.n}</b><span class="mut">${c.r[0]} ${o.p} · ${c.r[1]} ${o.n} · ${c.r[2]} ${o.e}</span></div>${bar(o)}${dd.length?`<div class="dt">${dd.map(([k,n])=>esc(k)+' '+n).join(' · ')}</div>`:''}${o.rn?`<div class="dt">Nota média ${avgRt(o)} de 3 (${o.rn} ${o.rn===1?"avaliação":"avaliações"})</div>`:''}</div>`}).join('')+'</div>'}
+  return`<div class="card pb${idx===0?' darkcard':''}" style="--d:${(ACTS[idx%ACTS.length]||ACTS[0]).d}"><div class="row sp"><h3 style="margin:0">${esc(nm)}</h3><span class="tag ${ef>=0?'ok':'bad'}">${t} ações · efic. ${sgn(ef)}%</span></div><div class="wv"><span class="up"><b>${w}</b> winners</span><span class="dn"><b>${nf}</b> erros não forçados</span><span><b>${sgn(w-nf)}</b> saldo</span></div>`+
+  ACTS.map(c=>{const o=A[c.k]||{p:0,n:0,e:0,d:{}},dd=Object.entries(o.d||{}),tt=o.p+o.n+o.e;return`<div class="frow" style="--p:${c.p};--d:${c.d}"><div class="row sp sm"><b><span class="dot3d"></span> ${c.n}</b><span class="mut">${c.r[0]} ${o.p} · ${c.r[1]} ${o.n} · ${c.r[2]} ${o.e}${tt?` · <span class="vl">${sgn(pc(o.p-o.e,tt))}%</span>`:''}</span></div>${bar(o,c)}${dd.length?`<div class="dt">${dd.map(([k,n])=>esc(k)+' '+n).join(' · ')}</div>`:''}${o.rn?`<div class="dt">Nota média ${avgRt(o)} de 3 (${o.rn} ${o.rn===1?"avaliação":"avaliações"})</div>`:''}</div>`}).join('')+'</div>'}
 function spark(list){
   const L=list.slice().sort((a,b)=>a.ts-b.ts).map(s=>({s,e:sEff(s)})).filter(x=>x.e!==null).slice(-12);
   if(L.length<2)return'<div class="mut">Registre ao menos 2 sessões para ver a evolução.</div>';
   const mn=Math.min(...L.map(x=>x.e),0),mx=Math.max(...L.map(x=>x.e),10),W=300,H=76;
   const X=i=>10+i*(W-20)/(L.length-1),Y=e=>H-10-(e-mn)/(mx-mn||1)*(H-22);
   const pts=L.map((x,i)=>X(i)+','+Y(x.e)).join(' ');
-  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução da eficiência por sessão"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><polygon fill="var(--sea)" fill-opacity=".12" points="${X(0)},${Y(0)} ${pts} ${X(L.length-1)},${Y(0)}"/><polyline fill="none" stroke="var(--sea)" stroke-width="2.5" points="${pts}"/>${L.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.e)}" r="${i===L.length-1?5:3.5}" fill="${x.s.tipo==='jogo'?'var(--adv)':'var(--sea)'}"/>`).join('')}</svg><div class="mut sm">Eficiência por sessão (coral = jogo, azul = treino). Última: <b>${L[L.length-1].e}%</b></div>`}
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução da eficiência por sessão"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><polygon fill="var(--sea)" fill-opacity=".12" points="${X(0)},${Y(0)} ${pts} ${X(L.length-1)},${Y(0)}"/><polyline fill="none" stroke="var(--sea)" stroke-width="2.5" points="${pts}"/>${L.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.e)}" r="${i===L.length-1?5:3.5}" fill="${x.s.tipo==='jogo'?'var(--adv)':'var(--sea)'}"/>`).join('')}</svg><div class="mut sm">Eficiência por sessão (terracota = jogo, verde = treino). Última: <b>${L[L.length-1].e}%</b></div>`}
 function momentum(s){
   const ev=E(s).filter(e=>eff(e)!==0).sort((a,b)=>a.ts-b.ts),sets=[...new Set(ev.map(e=>e.set))].sort((a,b)=>a-b);
   return sets.map(k=>{let d=0;const pts=[0];ev.filter(e=>e.set===k).forEach(e=>{d+=eff(e);pts.push(d)});
@@ -1333,9 +1496,9 @@ function court(pts,tap,heat){
 function boxTable(A,title){
   const ks=Object.keys(A);if(!ks.length)return'';
   const g=(n,k)=>A[n][k]||{p:0,n:0,e:0},T=o=>o.p+o.n+o.e;
-  const rows=ks.map(n=>{const sq=g(n,'sq'),dv=g(n,'dv'),vo=g(n,'vo'),sm=g(n,'sm'),lb=g(n,'lb'),df=g(n,'df');
-    return`<tr><td><b>${esc(n)}</b></td><td>${T(sq)}</td><td>${sq.p}</td><td>${sq.e}</td><td>${avgRt(sq)}</td><td>${T(dv)}</td><td>${T(dv)?pc(dv.p+dv.n,T(dv))+'%':'–'}</td><td>${dv.e}</td><td><b>${avgRt(dv)}</b></td><td>${vo.p}</td><td>${vo.e}</td><td>${sm.p}</td><td>${sm.e}</td><td>${T(sm)?sgn(pc(sm.p-sm.e,T(sm)))+'%':'–'}</td><td>${lb.p}</td><td>${lb.e}</td><td>${T(df)}</td><td>${df.e}</td><td class="up"><b>${winsOf(A[n])}</b></td><td class="dn"><b>${enf(A[n])}</b></td></tr>`}).join('');
-  return`<h2>${title}</h2><div class="card scroll"><table><tr><th rowspan="2">Jogador</th><th colspan="4">Saque</th><th colspan="4">Devolução</th><th colspan="2">Voleio</th><th colspan="3">Smash</th><th colspan="2">Lob/deixad.</th><th colspan="2">Defesa</th><th rowspan="2">Win</th><th rowspan="2">ENF</th></tr><tr><th>T</th><th>Ace</th><th>Err</th><th>Nota</th><th>T</th><th>Volta</th><th>Err</th><th>Nota</th><th>Win</th><th>Err</th><th>Win</th><th>Err</th><th>Efic</th><th>Win</th><th>Err</th><th>T</th><th>Err</th></tr>${rows}</table></div><div class="mut sm">Win = winners (pontos diretos). ENF = erros não forçados. Volta = devoluções que passaram a rede.</div>`}
+  const rows=ks.map(n=>{const sq=g(n,'sq'),dv=g(n,'dv'),vo=g(n,'vo'),sm=g(n,'sm'),gh=g(n,'gh'),bl=g(n,'bl'),lb=g(n,'lb'),df=g(n,'df');
+    return`<tr><td><b>${esc(n)}</b></td><td>${T(sq)}</td><td>${sq.p}</td><td>${sq.e}</td><td>${avgRt(sq)}</td><td>${T(dv)}</td><td>${T(dv)?pc(dv.p+dv.n,T(dv))+'%':'–'}</td><td>${dv.e}</td><td><b>${avgRt(dv)}</b></td><td>${vo.p}</td><td>${vo.e}</td><td>${sm.p}</td><td>${sm.e}</td><td>${T(sm)?sgn(pc(sm.p-sm.e,T(sm)))+'%':'–'}</td><td>${gh.p}</td><td>${gh.e}</td><td>${bl.p}</td><td>${bl.e}</td><td>${lb.p}</td><td>${lb.e}</td><td>${T(df)}</td><td>${df.e}</td><td class="up"><b>${winsOf(A[n])}</b></td><td class="dn"><b>${enf(A[n])}</b></td></tr>`}).join('');
+  return`<h2>${title}</h2><div class="card scroll"><table><tr><th rowspan="2">Jogador</th><th colspan="4">Saque</th><th colspan="4">Devolução</th><th colspan="2">Voleio</th><th colspan="3">Smash</th><th colspan="2">Gancho</th><th colspan="2">Bloqueio</th><th colspan="2">Lob/deixad.</th><th colspan="2">Defesa</th><th rowspan="2">Win</th><th rowspan="2">ENF</th></tr><tr><th>T</th><th>Ace</th><th>Err</th><th>Nota</th><th>T</th><th>Volta</th><th>Err</th><th>Nota</th><th>Win</th><th>Err</th><th>Win</th><th>Err</th><th>Efic</th><th>Win</th><th>Err</th><th>Win</th><th>Err</th><th>Win</th><th>Err</th><th>T</th><th>Err</th></tr>${rows}</table></div><div class="mut sm">Win = winners (pontos diretos). ENF = erros não forçados. Volta = devoluções que passaram a rede.</div>`}
 function ladoCard(F){
   const m={E:{},D:{}};let any=false;
   F.forEach(s=>E(s).forEach(e=>{if(!e.lad)return;any=true;const o=m[e.lad][e.ac]=m[e.lad][e.ac]||{p:0,n:0,e:0};o[e.r]++}));
@@ -1346,9 +1509,64 @@ function mapCard(F,opp){
   const mf=U.mf,pts=[],names=new Set();
   F.forEach(s=>E(s).forEach(e=>{if(e.x==null||isOpp(e)!==opp||e.ac!==mf.ac)return;names.add(pname(s,e.pl));if(mf.pl&&pname(s,e.pl)!==mf.pl)return;pts.push(e)}));
   const cnt={p:0,n:0,e:0};pts.forEach(p=>cnt[p.r]++);
-  return`<h2>Mapa da quadra</h2><div class="card"><div class="row wrap">${['sq','dv','vo','sm','lb'].map(k=>`<button class="chip ${mf.ac===k?'on':''}" onclick="U.mf.ac='${k}';U.mf.pl='';render()">${ACTS.find(c=>c.k===k).n}</button>`).join('')}<button class="chip ${mf.heat?'on':''}" onclick="U.mf.heat=!U.mf.heat;render()">Calor</button></div>
+  return`<h2>Mapa da quadra</h2><div class="card"><div class="row wrap">${ACTS.map(c=>c.k).map(k=>`<button class="chip ${mf.ac===k?'on':''}" onclick="U.mf.ac='${k}';U.mf.pl='';render()">${ACTS.find(c=>c.k===k).n}</button>`).join('')}<button class="chip ${mf.heat?'on':''}" onclick="U.mf.heat=!U.mf.heat;render()">Calor</button></div>
   <select id="mf_p" aria-label="Jogador" onchange="U.mf.pl=this.value;render()"><option value="">Todos os jogadores</option>${[...names].map(n=>`<option ${mf.pl===n?'selected':''}>${esc(n)}</option>`).join('')}</select>${court(pts,false,mf.heat)}
   <div class="mut sm" style="text-align:center">${pts.length?`${pts.length} marcações onde a bola caiu · <span class="up">verde ${cnt.p}</span> · cinza ${cnt.n} · <span class="dn">vermelho ${cnt.e}</span>`:'Nenhuma marcação ainda. No scout, use “Marcar na quadra” depois de registrar a ação.'}</div></div>`}
+
+
+/* ===== ciência aplicada: carga (PSE), corpo e treino técnico =====
+   Filtro do Wanderson: faz sentido, facilita, é fácil de aplicar e
+   traz resultado interessante. Sem diagnóstico e sem meta inventada. */
+const cargaUA=s=>{const c=s.carga||{};return(+c.min>0&&+c.pse>0)?Math.round(+c.min*+c.pse):0};
+function cargaSemana(list){
+  const dia=864e5,agora=Date.now();
+  const soma=(a,b)=>list.filter(s=>s.ts>=agora-a*dia&&s.ts<agora-b*dia).reduce((t,s)=>t+cargaUA(s),0);
+  const atual=soma(7,0),anterior=soma(14,7);
+  const regs=list.filter(s=>s.ts>=agora-7*dia&&cargaUA(s)>0).length,antRegs=list.filter(s=>s.ts>=agora-14*dia&&s.ts<agora-7*dia&&cargaUA(s)>0).length;
+  const dores=list.filter(s=>s.ts>=agora-14*dia&&s.carga&&s.carga.dor&&s.carga.dor!=='Sem dor');
+  return{atual,anterior,regs,antRegs,dores}}
+function cargaCard(list){
+  const c=cargaSemana(list);
+  const salto=c.anterior>0&&c.atual>c.anterior?Math.round((c.atual-c.anterior)/c.anterior*100):0;
+  return`<div class="card darkg"><h3 style="margin:0">Carga da semana · PSE</h3>
+  <div class="loadchips"><span>${c.atual} UA em 7 dias</span><span>${c.regs} ${c.regs===1?'sessão registrada':'sessões registradas'}</span>${c.anterior?`<span>7 dias antes: ${c.anterior} UA</span>`:''}</div>
+  <div class="mut sm" style="margin-top:10px">${c.atual?`PSE é a nota de esforço de 0 a 10 × minutos. Compare você com você, semana a semana.${salto>=30?(c.regs>c.antRegs?` <b>Subiu ${salto}%</b>, com mais sessões registradas que na semana anterior. Acompanhe e intercale dia leve.`:` <b>Subiu ${salto}%</b> sobre a semana anterior: evite salto brusco e intercale dia leve.`):' Sem salto brusco sobre a semana anterior.'}`:'Ao encerrar um jogo ou treino, informe minutos e esforço (0 a 10). O app soma a carga da semana para você não exagerar de uma vez.'}
+  ${c.dores.length?`<br>Dor registrada em ${c.dores.length} ${c.dores.length===1?'sessão':'sessões'} nos últimos 14 dias (${[...new Set(c.dores.map(s=>s.carga.dor))].join(', ')}). Se a dor voltar, procure um profissional — o app não diagnostica.`:''}</div></div>`}
+function focoTreino(A){
+  let best=null;
+  Object.values(A).forEach(X=>ACTS.forEach(c=>{const o=X[c.k];if(!o)return;const t=o.p+o.n+o.e;
+    if(t>=10){const ef=pc(o.p-o.e,t);if(!best||ef<best.ef)best={c,ef,t}}}));
+  return best}
+function treinoSemanaCard(A){
+  const f=focoTreino(A);
+  return`<div class="card darkb"><h3 style="margin:0">Treino técnico da semana</h3>
+  <div class="mut sm" style="margin-top:6px">${f?`Foco pelos seus números: <b>${f.c.n}</b> (${sgn(f.ef)}% em ${f.t} ações).`:'Registre alguns jogos e treinos: o foco da semana sai dos seus números, sem chute.'}</div>
+  <div class="loadchips"><span>1 · Técnica: ${f?f.c.n:'fundamento do dia'}</span><span>2 · Tática: centro e ponto decisivo</span><span>3 · Jogo: americano ou simulado</span></div>
+  <div class="mut sm" style="margin-top:10px">Semana técnica → tática → jogo, com dia leve depois de dia alto. Ombro e cotovelo pedem aquecimento e progressão; joelho e tornozelo, cuidado nas arrancadas na areia.</div></div>`}
+function cargaForm(s,modalFim){
+  const c=s.carga||{};
+  return`<div class="row"><label style="flex:1">Minutos<input id="cg_min" type="number" inputmode="numeric" min="0" value="${c.min||''}" placeholder="60"></label>
+  <label style="flex:1">Esforço PSE (0 a 10)<input id="cg_pse" type="number" inputmode="numeric" min="0" max="10" value="${c.pse||''}" placeholder="7"></label></div>
+  <div class="row"><label style="flex:2">Dor depois?<select id="cg_dor">${['Sem dor','Ombro','Cotovelo','Joelho','Tornozelo','Outra'].map(x=>`<option ${c.dor===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label style="flex:1">Dor (0 a 10)<input id="cg_dn" type="number" inputmode="numeric" min="0" max="10" value="${c.dorN||''}" placeholder="0"></label></div>
+  <div class="mut sm">Opcional e rápido. Serve para acompanhar carga e dor ao longo das semanas; não é diagnóstico.</div>
+  <div class="row" style="margin-top:10px"><button class="btn" style="flex:1" onclick="cargaSave('${s.id}',${modalFim?1:0})">Salvar carga</button>${modalFim?'<button class="btn sec" style="flex:1" onclick="closeM()">Agora não</button>':''}</div>`}
+function cargaSave(id,fim){
+  const s=getS(id);if(!s)return;
+  const min=Math.max(0,+v('cg_min')||0),pse=Math.min(10,Math.max(0,+v('cg_pse')||0));
+  s.carga={min,pse,dor:v('cg_dor')||'Sem dor',dorN:Math.min(10,Math.max(0,+v('cg_dn')||0))};
+  save();closeM();render();toast(min&&pse?'Carga salva: '+(min*pse)+' UA':'Salvo')}
+function vCiencia(){
+  const src=(t,d,u)=>`<div class="src"><b>${t}</b><div class="mut sm">${d}</div><a href="${u}" target="_blank" rel="noopener">Abrir a fonte</a></div>`;
+  return backBtn("U.sub=null;render()",'Mais')+hero('Base científica','O que o app usa — e o que ele não promete')+
+  `<div class="card pastelb"><h3 style="margin:0">Como o BT Scout usa a ciência</h3><div class="mut sm" style="margin-top:6px">Fundamentos do jogo real, métricas da dupla com a conta aberta (ex.: 42/72), carga por PSE comparando você com você e registro de dor sem diagnosticar. Estudo de elite é referência, não meta para o amador. Nenhuma “meta ideal” inventada.</div></div>
+  <h2>Fundamentos e eficácia</h2><div class="card">${src('Pompéo Simon et al. (2024)','7.755 ações de 15 jogos de alto nível classificadas em saque, devolução, voleio, smash, gancho, bloqueio e defesa. Ataque descendente e centro da quadra foram mais eficazes — por isso gancho e bloqueio são fundamentos próprios aqui.','https://revistas.udea.edu.co/index.php/educacionfisicaydeporte/article/download/358992/20819296')}</div>
+  <h2>Carga de treino</h2><div class="card">${src('PSE da sessão — Foster; revisão de Haddad et al. (2017)','Nota de esforço de 0 a 10 × minutos, método validado contra frequência cardíaca em 36 estudos. No app, vira a soma da semana e o alerta de salto brusco.','https://pubmed.ncbi.nlm.nih.gov/30160557/')}
+  ${src('Jung et al. (2024)','Simples exige mais que duplas e o nível muda a resposta do corpo: carga não é igual para todo jogador nem todo formato.','https://pmc.ncbi.nlm.nih.gov/articles/PMC11557381/')}</div>
+  <h2>Prevenção</h2><div class="card">${src('Rodrigues et al. (2024)','Em 698 praticantes, cotovelo (23,4%) e ombro (14,0%) foram os locais mais afetados; lesão anterior e maior exposição aumentaram o risco.','https://pmc.ncbi.nlm.nih.gov/articles/PMC10962065/')}
+  ${src('Berardi et al. (2020)','206 jogadores, 1,81 lesões por 1.000 horas; ombro foi a área mais lesionada, com membros inferiores sofrendo lesões agudas.','https://pubmed.ncbi.nlm.nih.gov/31356120/')}
+  ${src('Estudo brasileiro (2024)','185 jogadores; 48,8% relataram lesão ortopédica e os membros inferiores predominaram.','https://pmc.ncbi.nlm.nih.gov/articles/PMC11193591/')}
+  <div class="mut sm" style="margin-top:8px">Dor que volta pede avaliação profissional. O BT Scout registra e lembra; quem diagnostica e trata é o profissional de saúde.</div></div>`}
 
 /* ---------- Scout: lista e estatísticas ---------- */
 function filt(){const cut=U.per==='all'?'':new Date(Date.now()-(+U.per)*864e5).toLocaleDateString('sv');
@@ -1356,7 +1574,7 @@ function filt(){const cut=U.per==='all'?'':new Date(Date.now()-(+U.per)*864e5).t
 function saudacao(){const h=new Date().getHours();return h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
 function periodo(){const t=new Date().getHours()+new Date().getMinutes()/60;return t>=5&&t<11?'manha':t>=11&&t<17?'dia':t>=17&&t<19?'tarde':'noite'}
 function cena(){
-  return`<div class="ph"></div><div class="pv"></div><svg class="hs" viewBox="0 0 400 372" preserveAspectRatio="none" aria-hidden="true"><path d="M0 346q50-22 110-8t120 6q80 10 170-10V372H0z" style="fill:var(--bg)"/></svg>`}
+  return`<div class="ph"></div><div class="pv"></div><svg class="ball3d" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="bg3" cx="34%" cy="28%" r="80%"><stop offset="0%" stop-color="#FFF3E2"/><stop offset="45%" stop-color="#F3C39A"/><stop offset="78%" stop-color="#E09A6B"/><stop offset="100%" stop-color="#C97B4A"/></radialGradient><clipPath id="bc3"><circle cx="60" cy="60" r="56"/></clipPath></defs><circle cx="60" cy="60" r="56" fill="url(#bg3)"/><g clip-path="url(#bc3)" fill="none" stroke="#FFF8EE" stroke-width="5" opacity=".92"><path d="M-6 22 Q60 62 126 22"/><path d="M-6 98 Q60 58 126 98"/></g><ellipse cx="42" cy="34" rx="22" ry="13" fill="#fff" opacity=".45" transform="rotate(-24 42 34)"/></svg><div class="ball-shadow"></div><svg class="hs" viewBox="0 0 400 372" preserveAspectRatio="none" aria-hidden="true"><path d="M0 346q50-22 110-8t120 6q80 10 170-10V372H0z" style="fill:var(--bg)"/></svg>`}
 function vScout(){
   const ls=U.live&&getS(U.live);
   if(ls&&!ls.del)return vLive(ls);
@@ -1368,7 +1586,7 @@ function vScout(){
   if(can('scout'))h+=`<div class="qa"><button style="--c:var(--c-scout)" onclick="newSess('jogo')"><span class="ci">${ic('ball',24)}</span>Jogo</button><button style="--c:var(--c-treino)" onclick="newSess('treino')"><span class="ci">${ic('timer',24)}</span>Treino</button><button style="--c:var(--c-turma)" onclick="go('turma')"><span class="ci">${ic('users',24)}</span>Turma</button><button style="--c:var(--c-torneios)" onclick="go('torneios')"><span class="ci">${ic('trophy',24)}</span>Torneio</button></div>`;
   if(!all.length)return h+`<h2>Como começar</h2><div class="card steps"><div class="rowi"><div class="grow" style="flex:1"><b>Cadastre as duplas</b><div class="mut sm">Mais › Duplas</div></div><button class="btn sec sm" onclick="U.tab='mais';U.sub='duplas';render()">Abrir</button></div><div class="rowi"><div class="grow" style="flex:1"><b>Marque um jogo ponto a ponto</b><div class="mut sm">O placar segue a regra oficial: ponto decisivo, tie-break e super tie-break</div></div></div><div class="rowi"><div class="grow" style="flex:1"><b>Veja tudo preenchido</b><div class="mut sm">Carrega duplas, jogos, turma, americano, torneio e caixa de exemplo</div></div><button class="btn sec sm" onclick="demo()">Exemplo</button></div></div>`;
   const lg=done.filter(s=>s.tipo==='jogo'&&s.sets.length).sort((a,b)=>b.ts-a.ts)[0];
-  if(lg){const r=res(lg);h+=`<h2>Último jogo</h2><div class="card go" onclick="sessDetail('${lg.id}')"><div class="lg"><div class="grow" style="flex:1;min-width:0"><div style="font-weight:700">${esc(dnS(lg))}</div><div class="mut">× ${esc(lg.adv||'adversários')}</div><div class="dt">${fdate(lg.data)}${lg.evt?' · '+esc(lg.evt):''}</div><div class="dt">${lg.sets.map(setTxt).join(' · ')}</div></div><div class="res">${r.w}×${r.l}<small class="${r.win?'up':'dn'}">${r.win?'Vitória':'Derrota'}</small></div></div></div>`}
+  if(lg){const r=res(lg);h+=`<h2>Último jogo</h2><div class="card go ult" onclick="sessDetail('${lg.id}')"><div class="lg"><div class="grow" style="flex:1;min-width:0"><div style="font-weight:700">${esc(dnS(lg))}</div><div class="mut">× ${esc(lg.adv||'adversários')}</div><div class="dt">${fdate(lg.data)}${lg.evt?' · '+esc(lg.evt):''}</div><div class="dt">${lg.sets.map(setTxt).join(' · ')}</div></div><div class="res">${r.w}×${r.l}<small class="${r.win?'up':'dn'}">${r.win?'Vitória':'Derrota'}</small></div></div></div>`}
   const HA=agg(done,false),names=Object.keys(HA);
   if(names.length){
     const g=(n,k,f)=>(HA[n][k]||{p:0,n:0,e:0})[f];
@@ -1385,16 +1603,24 @@ function vScout(){
   h+=`</div><div class="row wrap" style="margin-top:6px">${chips([['n','Nossa dupla'],['a','Adversários']],'who',U.who)}</div></div>`;
   if(!F.length)return h+`<div class="card flat"><h3>Nenhuma sessão neste filtro</h3><div class="mut">Mude os filtros ou registre um novo jogo ou treino.</div></div>`;
   const ra=tAgg(F),AA=agg(F,false),w=Object.values(AA).reduce((t,A)=>t+winsOf(A),0),nf=Object.values(AA).reduce((t,A)=>t+enf(A),0);
+  const A=agg(F,opp),asec=U.asec||'resumo';
+  h+=`<div class="seg" role="tablist" style="margin-top:10px">${[['resumo','Resumo'],['fund','Fundamentos'],['mapa','Mapa'],['sess','Sessões']].map(([k,n])=>`<button role="tab" aria-selected="${asec===k}" class="${asec===k?'on':''}" onclick="U.asec='${k}';render()">${n}</button>`).join('')}</div>`;
+  if(asec==='resumo'){
   h+=`<div class="tiles"><div class="tile"><b>${J.length}</b><span>jogos</span></div><div class="tile"><b>${vit}×${J.length-vit}</b><span>vitórias × derrotas</span></div><div class="tile"><b>${T.length}</b><span>treinos</span></div></div>
   <div class="tiles"><div class="tile"><b>${pcT(ra.sv)}</b><span>pontos no saque (${ra.sv.w}/${ra.sv.t})</span></div><div class="tile"><b>${pcT(ra.rt)}</b><span>pontos na devolução (${ra.rt.w}/${ra.rt.t})</span></div><div class="tile"><b>${pcT(ra.dec)}</b><span>pontos decisivos (${ra.dec.w}/${ra.dec.t})</span></div></div>
-  <div class="tiles"><div class="tile"><b>${pcT(ra.hold)}</b><span>games de saque confirmados (${ra.hold.w}/${ra.hold.t})</span></div><div class="tile"><b>${pcT(ra.brk)}</b><span>quebras de saque (${ra.brk.w}/${ra.brk.t})</span></div><div class="tile"><b class="${w-nf>=0?'up':'dn'}">${sgn(w-nf)}</b><span>winners ${w} × erros não forçados ${nf}</span></div></div>`;
+  <div class="tiles"><div class="tile"><b>${pcT(ra.bps)}</b><span>break points salvos (${ra.bps.w}/${ra.bps.t})</span></div><div class="tile"><b>${pcT(ra.bpc)}</b><span>break points convertidos (${ra.bpc.w}/${ra.bpc.t})</span></div><div class="tile"><b class="${w-nf>=0?'up':'dn'}">${sgn(w-nf)}</b><span>winners ${w} × erros não forçados ${nf}</span></div></div>
+  <details class="fold"><summary>Games de saque e quebras</summary><div class="tiles" style="margin:8px 0"><div class="tile"><b>${pcT(ra.hold)}</b><span>games de saque confirmados (${ra.hold.w}/${ra.hold.t})</span></div><div class="tile"><b>${pcT(ra.brk)}</b><span>quebras de saque (${ra.brk.w}/${ra.brk.t})</span></div><div class="tile"><b>${pcT(ra.dec)}</b><span>pontos decisivos (${ra.dec.w}/${ra.dec.t})</span></div></div></details>`;
+  h+=cargaCard(all)+treinoSemanaCard(agg(done,false));
   h+=`<h2>Evolução</h2><div class="card">${spark(F)}</div>`;
+  }else if(asec==='mapa'){
   h+=mapCard(F,opp)+ladoCard(F);
-  const A=agg(F,opp);
-  h+=`<h2>${opp?'Adversários (tendências)':'Por jogador'}</h2>`+(Object.keys(A).map(n=>playerBlock(n,A[n])).join('')||'<div class="card flat mut">Sem ações deste lado. No scout, alterne para “Adversários” para registrar.</div>');
+  }else if(asec==='fund'){
+  h+=`<h2>${opp?'Adversários (tendências)':'Por jogador'}</h2>`+(Object.keys(A).map((n,i)=>playerBlock(n,A[n],i)).join('')||'<div class="card flat mut">Sem ações deste lado. No scout, alterne para “Adversários” para registrar.</div>');
   h+=boxTable(A,'Box score');
+  }else{
   h+=`<h2>Exportar</h2><div class="card row wrap"><button class="btn sec sm" onclick="exportCsv(filt())">CSV</button><button class="btn sec sm" onclick="pdfReport(filt())">PDF</button></div>`;
   h+=`<h2>Sessões</h2>`+F.map(s=>`<div class="card go" onclick="sessDetail('${s.id}')"><div class="grow"><h3>${s.tipo==='jogo'?'Jogo vs '+esc(s.adv||'adversários'):'Treino: '+esc(s.adv||'geral')}</h3><div class="mut">${fdate(s.data)} · ${esc(dnS(s))}${s.evt?' · '+esc(s.evt):''}${s.by?' · por '+esc(s.by):''}</div></div>${s.tipo==='jogo'&&s.sets.length?`<span class="tag ${res(s).win?'ok':'bad'}">${s.sets.map(setTxt).join(' ')}</span>`:s.fim?'':'<span class="tag gold">ao vivo</span>'}</div>`).join('');
+  }
   return h}
 
 function newSess(tp){
@@ -1408,6 +1634,7 @@ function newSess(tp){
    <div class="row"><label style="flex:1">Nosso 1º sacador<select id="n_s"></select></label><label style="flex:1">1º sacador deles<select id="n_o"></select></label></div>
    <div class="mut sm">Pela regra, cada dupla escolhe quem saca primeiro no set. Depois os parceiros alternam.</div></div>
   <div id="n_tr" style="display:none"><label>Tema do treino<input id="n_a2" placeholder="Ex.: Saque e devolução"></label>
+   <div class="row"><label style="flex:1">Bloco<select id="n_bl"><option value="tecnica">Técnica</option><option value="tatica">Tática</option><option value="jogo">Jogo</option></select></label><label style="flex:2">Objetivo do treino<input id="n_obj" placeholder="Ex.: devolução no centro"></label></div>
    <div class="row"><label style="flex:2">Meta de repetições<select id="n_m"><option value="">Sem meta</option>${ACTS.map(c=>`<option value="${c.k}">${c.n}</option>`).join('')}</select></label><label style="flex:1">Quantidade<input id="n_mn" type="number" inputmode="numeric" value="30"></label></div></div>
   <label>Torneio ou evento (opcional)<input id="n_ev" list="n_evs" placeholder="Agrupa as estatísticas"><datalist id="n_evs">${evs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
   <label>Data<input id="n_dt" type="date" value="${today()}"></label>
@@ -1418,7 +1645,7 @@ function fillSp(){const d=dup(v('n_d'));if(d)$('#n_s').innerHTML=`<option value=
 function startSess(){
   const d=dup(v('n_d'));if(!d)return;const tipo=v('n_t'),adv=(tipo==='jogo'?v('n_a'):v('n_a2')).trim();
   const s={id:uid(),tipo,dupla:d.id,pn:[d.p1,d.p2],adv,on:tipo==='jogo'?adv.split('/').map(x=>x.trim()).filter(Boolean):[],first:v('n_f')||'n',sp0:v('n_s')||'a',op0:v('n_o')||'c',lr:'ab',fmt:tipo==='jogo'?v('n_f2')||'set6':'set6',
-    meta:tipo==='treino'&&v('n_m')?{ac:v('n_m'),n:+v('n_mn')||30}:null,evt:v('n_ev').trim(),data:v('n_dt')||today(),by:v('n_by').trim(),ev:[],set:1,sets:[],fim:false,notes:'',ts:Date.now()};
+    meta:tipo==='treino'&&v('n_m')?{ac:v('n_m'),n:+v('n_mn')||30}:null,bloco:tipo==='treino'?v('n_bl'):'',objetivo:tipo==='treino'?v('n_obj').trim():'',evt:v('n_ev').trim(),data:v('n_dt')||today(),by:v('n_by').trim(),ev:[],set:1,sets:[],fim:false,notes:'',ts:Date.now()};
   S.sessions.push(s);U.live=s.id;U.pl='a';U.map=false;U.lm=tipo==='jogo'?'placar':'scout';closeM();render()}
 
 /* ---------- sessão ao vivo ---------- */
@@ -1442,12 +1669,12 @@ function vScoutLive(s){
   let h=liveBar(s);
   if(j)h+=miniBoard(s);
   else{const m=s.meta,n=m?E(s).filter(e=>e.ac===m.ac&&(e.pl==='a'||e.pl==='b')).length:0,pos=m?E(s).filter(e=>e.ac===m.ac&&e.r==='p'&&(e.pl==='a'||e.pl==='b')).length:0;
-    h+=`<div class="card"><h3>${esc(s.adv||'Treino')}</h3><div class="mut">${esc(dnS(s))} · ${E(s).length} registros</div>${m?`<div class="row sp" style="margin-top:8px"><b>${ACTS.find(c=>c.k===m.ac).n}: ${n}/${m.n}</b><span class="mut">${n?pc(pos,n):0}% ${ACTS.find(c=>c.k===m.ac).r[0].toLowerCase()}</span></div><div class="prog"><i style="width:${Math.min(100,pc(n,m.n))}%"></i></div>${n>=m.n?'<div class="up sm" style="margin-top:6px">Meta atingida</div>':''}`:''}</div>`}
+    h+=`<div class="card"><h3>${esc(s.adv||'Treino')}</h3><div class="mut">${esc(dnS(s))} · ${E(s).length} registros${s.bloco?' · bloco '+esc({tecnica:'técnica',tatica:'tática',jogo:'jogo'}[s.bloco]||s.bloco):''}${s.objetivo?' · objetivo: '+esc(s.objetivo):''}</div>${m?`<div class="row sp" style="margin-top:8px"><b>${ACTS.find(c=>c.k===m.ac).n}: ${n}/${m.n}</b><span class="mut">${n?pc(pos,n):0}% ${ACTS.find(c=>c.k===m.ac).r[0].toLowerCase()}</span></div><div class="prog"><i style="--p:${ACTS.find(c=>c.k===m.ac).p};width:${Math.min(100,pc(n,m.n))}%"></i></div>${n>=m.n?'<div class="up sm" style="margin-top:6px">Meta atingida</div>':''}`:''}</div>`}
   if(j)h+=`<div class="row" style="margin:6px 0">${[['a','Nossa dupla'],['c','Adversários']].map(([k,n])=>`<button class="chip ${((k==='a')===mineSide)?'on':''}" onclick="U.pl='${k}';U.map=false;render()">${n}</button>`).join('')}</div>`;
   const ids=mineSide?['a','b']:['c','d'];
   h+=`<div class="row" style="margin-bottom:6px">${ids.map(k=>`<button class="pl ${U.pl===k?'on '+(mineSide?'n':'a'):''}" onclick="U.pl='${k}';render()">${esc(pname(s,k))}</button>`).join('')}</div>`;
   if(mineSide)h+=`<div class="row sp" style="margin:0 0 8px"><span class="mut sm">Lados: ${esc(s.pn[s.lr==='ba'?1:0])} esq. · ${esc(s.pn[s.lr==='ba'?0:1])} dir.</span><button class="btn sec sm" onclick="swapLR()">${ic('swap',15)}Trocar</button></div>`;
-  h+=ACTS.map(c=>`<div class="card ar" data-a="${c.k}" style="--ac:var(--a-${c.k})"><div class="an"><span data-i="${c.n[0]}">${c.n}</span></div><div class="rb">${RK.map((x,i)=>{const n=E(s).filter(e=>e.pl===U.pl&&e.ac===c.k&&e.r===x).length;return`<button class="r-${x}" onclick="rec('${c.k}','${x}')">${c.r[i]}<small>${n}</small></button>`}).join('')}</div></div>`).join('');
+  h+=`<div class="acts">`+ACTS.map(c=>`<div class="card ar" data-a="${c.k}" style="--p:${c.p};--d:${c.d}"><div class="an"><span data-i="${c.n[0]}">${c.n}</span></div><div class="rb">${RK.map((x,i)=>{const n=E(s).filter(e=>e.pl===U.pl&&e.ac===c.k&&e.r===x).length;return`<button class="r-${x}" onclick="rec('${c.k}','${x}')">${c.r[i]}<small>${n}</small></button>`}).join('')}</div></div>`).join('')+`</div>`;
   const le=E(s).filter(mine).slice(-1)[0];
   if(le&&le.pl!=='x'&&!NOEFF.includes(le.ac)){
     const a1=ACTS.find(c=>c.k===le.ac),op=detOpts(le);
@@ -1474,19 +1701,19 @@ function mapTap(ev){const s=getS(U.live),l=E(s).filter(mine).slice(-1)[0];if(!l)
   l.x=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));l.y=Math.min(1,Math.max(0,(ev.clientY-r.top)/r.height));U.map=false;render();toast('Local marcado')}
 function fixSrv(){const s=getS(U.live),st=tstate(s),sv=srvNow(st);modal('Corrigir saque',`<p class="mut sm">Use se o sacador na quadra for outro. A ordem de saque segue a partir dele.</p><label>Quem saca agora<select id="fs_p">${['a','b','c','d'].map(k=>`<option value="${k}" ${sv[1]===k?'selected':''}>${esc(pname(s,k))} (${k<'c'?'nós':'adversários'})</option>`).join('')}</select></label><button class="btn full" onclick="applySrv()">Aplicar</button>`)}
 function applySrv(){const s=getS(U.live),p=v('fs_p');addEv(s,{pl:'x',ac:'srv',team:p<'c'?'n':'a',sp:p});syncScore(s);closeM();render()}
-function endSess(){const s=getS(U.live);if(s.tipo==='jogo'){syncScore(s);const st=tstate(s);if(!st.end&&(st.ga+st.gb>0||st.pa+st.pb>0))s.sets.push({n:s.set,a:st.ga,b:st.gb,inc:1})}s.fim=true;U.live=null;if(s.jogo)writeBack(s);render();toast('Sessão salva')}
+function endSess(){const s=getS(U.live);if(s.tipo==='jogo'){syncScore(s);const st=tstate(s);if(!st.end&&(st.ga+st.gb>0||st.pa+st.pb>0))s.sets.push({n:s.set,a:st.ga,b:st.gb,inc:1})}s.fim=true;U.live=null;if(s.jogo)writeBack(s);save();render();toast('Sessão salva');modal('Como foi o esforço?',`<p class="mut sm">Um toque rápido ajuda a acompanhar a carga da semana e cuidar do corpo.</p>`+cargaForm(s,1))}
 
 /* ---------- relatórios e exportação ---------- */
 function sessText(s){
   const A=agg([s]);let t=`🎾 ${s.tipo==='jogo'?'Jogo vs '+(s.adv||'adversários'):'Treino'+(s.adv?': '+s.adv:'')} (${fdate(s.data)})\n${dnS(s)}`;
   if(s.tipo==='jogo'&&s.sets.length)t+=`\nPlacar: ${s.sets.map(setTxt).join(' ')} ${res(s).win?'✅':'❌'}`;
-  const ry=tAgg([s]);if(ry.sv.t||ry.rt.t)t+=`\nPontos no saque ${pcT(ry.sv)} · na devolução ${pcT(ry.rt)} · ponto decisivo ${pcT(ry.dec)}`;
+  const ry=tAgg([s]);if(ry.sv.t||ry.rt.t)t+=`\nPontos no saque ${pcT(ry.sv)} · na devolução ${pcT(ry.rt)} · ponto decisivo ${pcT(ry.dec)} · break points salvos ${pcT(ry.bps)} (${ry.bps.w}/${ry.bps.t}) · convertidos ${pcT(ry.bpc)} (${ry.bpc.w}/${ry.bpc.t})`;if(cargaUA(s))t+=`\nCarga: ${cargaUA(s)} UA (${s.carga.min} min × PSE ${s.carga.pse})`;
   Object.keys(A).forEach(n=>{t+=`\n\n*${n}* (${winsOf(A[n])} winners, ${enf(A[n])} erros não forçados)`;ACTS.forEach(c=>{const o=A[n][c.k];if(o)t+=`\n${c.n}: ${o.p+o.n+o.e} (${c.r[0]} ${o.p}, ${c.r[2]} ${o.e})${o.rn?' · nota média '+avgRt(o):''}`})});
   return t}
 function reportText(list){
   const J=list.filter(s=>s.tipo==='jogo'&&s.sets.length),w=J.filter(s=>res(s).win).length,ra=tAgg(list);
   let t=`BT Scout - ${list.length} sessões (${J.length} jogos: ${w}V ${J.length-w}D)\n`;
-  if(ra.sv.t||ra.rt.t)t+=`Pontos no saque: ${pcT(ra.sv)} (${ra.sv.w}/${ra.sv.t}) | Pontos na devolução: ${pcT(ra.rt)} (${ra.rt.w}/${ra.rt.t})\nGames de saque confirmados: ${pcT(ra.hold)} | Quebras: ${pcT(ra.brk)} | Pontos decisivos: ${pcT(ra.dec)} (${ra.dec.w}/${ra.dec.t})\n`;
+  if(ra.sv.t||ra.rt.t)t+=`Pontos no saque: ${pcT(ra.sv)} (${ra.sv.w}/${ra.sv.t}) | Pontos na devolução: ${pcT(ra.rt)} (${ra.rt.w}/${ra.rt.t})\nGames de saque confirmados: ${pcT(ra.hold)} | Quebras: ${pcT(ra.brk)} | Pontos decisivos: ${pcT(ra.dec)} (${ra.dec.w}/${ra.dec.t}) | Break points salvos: ${pcT(ra.bps)} (${ra.bps.w}/${ra.bps.t}) | Convertidos: ${pcT(ra.bpc)} (${ra.bpc.w}/${ra.bpc.t})\n`;
   [false,true].forEach(opp=>{const A=agg(list,opp),ks=Object.keys(A);if(!ks.length)return;t+=`\n${opp?'ADVERSÁRIOS':'NOSSA DUPLA'}\n`;
     ks.forEach(n=>{t+=`\n${n}: ${winsOf(A[n])} winners, ${enf(A[n])} erros não forçados\n`;ACTS.forEach(c=>{const o=A[n][c.k];if(!o)return;const tt=o.p+o.n+o.e;
       t+=`  ${c.n}: ${tt} | ${c.r[0]} ${o.p} (${pc(o.p,tt)}%) | ${c.r[2]} ${o.e} (${pc(o.e,tt)}%) | efic. ${pc(o.p-o.e,tt)}%`+(o.rn?' | nota média '+avgRt(o):'')+(Object.keys(o.d).length?' | '+Object.entries(o.d).map(([k,q])=>k+' '+q).join(', '):'')+'\n'})})});
@@ -1510,12 +1737,12 @@ function sessDetail(id){
   const s=getS(id),A=agg([s]),O=agg([s],true),ry=tAgg([s]),pts=E(s).filter(e=>e.x!=null);
   modal(s.tipo==='jogo'?'Jogo':'Treino',`<div class="mut">${fdate(s.data)} · ${esc(dnS(s))}${s.adv?' · '+esc(s.adv):''}${s.evt?' · '+esc(s.evt):''}${s.by?' · por '+esc(s.by):''}</div>
   ${s.tipo==='jogo'&&s.sets.length?`<div class="card mini2">${scoreRows(s)}</div>`:''}
-  ${ry.sv.t||ry.rt.t?`<div class="tiles t2"><div class="tile"><b>${pcT(ry.sv)}</b><span>pontos no saque (${ry.sv.w}/${ry.sv.t})</span></div><div class="tile"><b>${pcT(ry.rt)}</b><span>pontos na devolução (${ry.rt.w}/${ry.rt.t})</span></div><div class="tile"><b>${pcT(ry.hold)}</b><span>games de saque confirmados (${ry.hold.w}/${ry.hold.t})</span></div><div class="tile"><b>${pcT(ry.dec)}</b><span>pontos decisivos (${ry.dec.w}/${ry.dec.t})</span></div></div>${Object.keys(ry.bySp).length?`<div class="card"><h3>Pontos ganhos com cada sacador</h3>${Object.entries(ry.bySp).map(([n,o])=>`<div class="rowi"><span style="flex:1">${esc(n)}</span><b>${pcT(o)}</b><span class="mut sm" style="margin-left:8px">${o.w}/${o.t}</span></div>`).join('')}</div>`:''}`:''}
-  <h2>Momentum</h2><div class="card">${momentum(s)}</div>
-  ${s.pn.map(n=>A[n]?playerBlock(n,A[n]):'').join('')}${boxTable(A,'Box score')}
-  ${Object.keys(O).length?`<h2>Adversários</h2>`+Object.keys(O).map(n=>playerBlock(n,O[n])).join(''):''}
-  ${pts.length?`<h2>Mapa (${pts.length} marcações)</h2><div class="card">${court(pts)}</div>`:''}
-  ${videoCard(s)}
+  ${ry.sv.t||ry.rt.t?`<div class="tiles t2"><div class="tile"><b>${pcT(ry.sv)}</b><span>pontos no saque (${ry.sv.w}/${ry.sv.t})</span></div><div class="tile"><b>${pcT(ry.rt)}</b><span>pontos na devolução (${ry.rt.w}/${ry.rt.t})</span></div><div class="tile"><b>${pcT(ry.hold)}</b><span>games de saque confirmados (${ry.hold.w}/${ry.hold.t})</span></div><div class="tile"><b>${pcT(ry.dec)}</b><span>pontos decisivos (${ry.dec.w}/${ry.dec.t})</span></div><div class="tile"><b>${pcT(ry.bps)}</b><span>break points salvos (${ry.bps.w}/${ry.bps.t})</span></div><div class="tile"><b>${pcT(ry.bpc)}</b><span>break points convertidos (${ry.bpc.w}/${ry.bpc.t})</span></div></div>${Object.keys(ry.bySp).length?`<div class="card"><h3>Pontos ganhos com cada sacador</h3>${Object.entries(ry.bySp).map(([n,o])=>`<div class="rowi"><span style="flex:1">${esc(n)}</span><b>${pcT(o)}</b><span class="mut sm" style="margin-left:8px">${o.w}/${o.t}</span></div>`).join('')}</div>`:''}`:''}
+  <h2>Carga e corpo</h2><div class="card">${cargaUA(s)?`<div class="mut sm" style="margin-bottom:8px"><b>${cargaUA(s)} UA</b> nesta sessão (${s.carga.min} min × PSE ${s.carga.pse})${s.carga.dor&&s.carga.dor!=='Sem dor'?' · dor: '+esc(s.carga.dor)+' '+s.carga.dorN+'/10':''}</div>`:''}${cargaForm(s,0)}</div>
+  ${s.pn.map((n,i)=>A[n]?playerBlock(n,A[n],i):'').join('')}
+  <details class="fold"><summary>Momentum, box score e mapa</summary><div class="card">${momentum(s)}</div>${boxTable(A,'Box score')}${pts.length?`<div class="card">${court(pts)}</div>`:''}</details>
+  ${Object.keys(O).length?`<details class="fold"><summary>Adversários</summary>`+Object.keys(O).map((n,i)=>playerBlock(n,O[n],i+1)).join('')+'</details>':''}
+  <details class="fold"><summary>Vídeo da sessão</summary>${videoCard(s)}</details>
   <label>Observações do técnico<textarea id="s_n" rows="3">${esc(s.notes)}</textarea></label>
   <div class="row wrap"><button class="btn" onclick="getS('${id}').notes=v('s_n');save();closeM();toast('Salvo')">Salvar nota</button><button class="btn sec" onclick="exportCsv([getS('${id}')])">CSV</button><button class="btn sec" onclick="pdfReport([getS('${id}')])">PDF</button>${s.fim?`<button class="btn sec" onclick="getS('${id}').fim=false;U.live='${id}';closeM();render()">Retomar</button>`:''}<button class="btn dng" onclick="ask('Excluir esta sessão?','delSess(\\'${id}\\')')">Excluir</button></div>`)}
 function delSess(id){const s=getS(id);if(s)s.del=true;if(U.live===id)U.live=null;render()}
@@ -1562,7 +1789,7 @@ function vCarreira(){
     <div class="row wrap" style="margin-top:6px">${chip('all','Jogos e treinos',tp,'setCtp')}${chip('jogo','Só jogos',tp,'setCtp')}${chip('treino','Só treinos',tp,'setCtp')}</div>`;
   if(!names.length)return h+'<div class="card flat mut" style="margin-top:10px">Nenhuma sessão registrada neste período.</div>';
   h+=names.sort().map(n=>{
-    const sq=g(n,'sq'),dv=g(n,'dv'),sm=g(n,'sm'),c=cnt[n]||{j:0,t:0,d:new Set()};
+    const sq=g(n,'sq'),dv=g(n,'dv'),sm=g(n,'sm'),gh=g(n,'gh'),bl=g(n,'bl'),c=cnt[n]||{j:0,t:0,d:new Set()};
     const mine=F.filter(s=>s.pn.includes(n));
     return`<div class="card"><div class="row sp"><h3 style="margin:0">${esc(n)}</h3><span class="tag">${c.j} jogos · ${c.t} treinos</span></div>
     <div class="mut sm">${[...c.d].map(esc).join(' · ')}</div>
@@ -1572,8 +1799,8 @@ function vCarreira(){
      <div class="tile"><b>${T(dv)?pc(dv.p+dv.n,T(dv))+'%':'–'}</b><span>devoluções que passaram (${dv.p+dv.n}/${T(dv)}) · nota ${avgRt(dv)}</span></div>
      <div class="tile"><b>${T(sm)?sgn(pc(sm.p-sm.e,T(sm)))+'%':'–'}</b><span>eficiência do smash (${sm.p} winners, ${sm.e} erros)</span></div>
     </div>
-    <div class="mut sm" style="margin-top:6px">${sq.rn?'Nota média de saque '+avgRt(sq):''}</div>
-    <div style="margin-top:8px">${spark(mine)}</div></div>`}).join('');
+    <div class="mut sm" style="margin-top:6px">Gancho ${gh.p} winners · ${gh.e} erros &nbsp;·&nbsp; Bloqueio ${bl.p} winners · ${bl.e} erros${sq.rn?' · nota média de saque '+avgRt(sq):''}</div>
+    <details class="fold" style="box-shadow:none;border:1px solid var(--line)"><summary>Evolução</summary><div style="margin-top:4px">${spark(mine)}</div></details></div>`}).join('');
   return h}
 function setCy(y){U.cy=y;render()}
 function setCtp(t){U.ctp=t;render()}
@@ -2180,7 +2407,7 @@ function vGaleria(){
   return h}
 
 function vMais(){
-  if(U.sub)return({galeria:vGaleria,manual:vManual,carreira:vCarreira,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq,conta:vConta,busca:vBusca,res:vRes,legal:vLegal}[U.sub]||vMais0)();
+  if(U.sub)return({galeria:vGaleria,manual:vManual,carreira:vCarreira,ciencia:vCiencia,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq,conta:vConta,busca:vBusca,res:vRes,legal:vLegal}[U.sub]||vMais0)();
   return vMais0().replace('<button class="tvf"',instCard()+'<button class="tvf"')}
 function vMais0(){
   const nome=S.eq.arena||'BT Scout',ini=(nome.trim()[0]||'A').toUpperCase(),papel=(ROLES[ROLE]||ROLES.dono).n;
@@ -2189,10 +2416,10 @@ function vMais0(){
   return`<div class="hero mh" data-t="mais"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><button class="pill" style="cursor:pointer;font:inherit" onclick="perfilPicker()" aria-label="Trocar perfil">${papel} ▾</button><span class="pill">${syncLabel()}</span></div></div></div>
   <button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e palpites</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>40</div><div class="mp b"><small>ELES</small>30</div></div></button>
   <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Palpites','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','var(--c-palp)')}${T('rei','crown','Rei ou Rainha da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','var(--c-rei)')}</div>
-  ${ROLE==='torcedor'?'':`<h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','var(--c-scout)')}</div>`}
+  ${ROLE==='torcedor'?'':`<h2>Estatísticas e ciência</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','var(--c-scout)')}${T('ciencia','chart','Base científica','Fontes, carga PSE e prevenção','var(--c-caixa)')}</div>`}
   <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'var(--c-duplas)')+`<button class="mt" style="--c:var(--c-eventos)" onclick="go('eventos')"><span class="ci">${ic('party',24)}</span><b>Eventos</b><span class="sb">Churrasco, festa, confraternização</span></button>`}${T('ag','cal','Agenda de quadras',prox?prox+' à frente':'Nada marcado','var(--c-ag)')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','var(--c-msg)')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','var(--c-eq)')}${T('conta','users','Conta e acesso',CL_ON()?'Duplas, técnicos e código':'Entrar e guardar na nuvem','var(--c-conta)')}</div>
   <h2>Comunidade</h2><div class="mg">${T('galeria','img','Galeria da arena','Álbuns, campeões e telão','var(--c-turma)')}${T('res','trophy','Resultados','Campeonatos publicados','var(--c-torneios)')}${T('busca','chat','Procuro dupla','Mural de anúncios','var(--c-palp)')}</div>
-  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','var(--c-ag)')}${T('legal','book','Privacidade e termos','Política, regras e excluir conta','var(--c-eq)')}${standalone()||telaLarga()?'':`<button class="mt" style="--c:var(--c-scout)" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div><h2>Foto do jogador e galeria</h2><div class="card"><div class="mut sm">A foto é <b>opcional</b>: o app lembra uma vez e depois deixa você em paz. Sem foto, aparece a inicial. Em <b>Mais › Galeria da arena</b> ficam os álbuns por campeonato, o quadro de campeões e os participantes. O <b>gestor da arena</b> escolhe o formato (carrossel, grade, mosaico, quadro de campeões ou slideshow) e o que roda no telão ao lado do placar. Fotos ficam neste aparelho.</div></div><h2>Orientador</h2><div class="card"><div class="mut sm">O orientador mostra o que fazer primeiro no seu perfil. Toque em <b>Desativar</b> para desligar e no botão <b>?</b> para reativar quando quiser.</div></div>${supCard()}`}
+  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','var(--c-ag)')}${T('legal','book','Privacidade e termos','Política, regras e excluir conta','var(--c-eq)')}${standalone()||telaLarga()?'':`<button class="mt" style="--c:var(--c-scout)" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div><details class="fold"><summary>Foto do jogador e galeria</summary><div class="card" style="box-shadow:none"><div class="mut sm">A foto é <b>opcional</b>: o app lembra uma vez e depois deixa você em paz. Sem foto, aparece a inicial. Em <b>Mais › Galeria da arena</b> ficam os álbuns por campeonato, o quadro de campeões e os participantes. O <b>gestor da arena</b> escolhe o formato (carrossel, grade, mosaico, quadro de campeões ou slideshow) e o que roda no telão ao lado do placar. Fotos ficam neste aparelho.</div></div></details><details class="fold"><summary>Orientador</summary><div class="card" style="box-shadow:none"><div class="mut sm">O orientador mostra o que fazer primeiro no seu perfil. Toque em <b>Desativar</b> para desligar e no botão <b>?</b> para reativar quando quiser.</div></div></details>${supCard()}`}
 function vApGlobal(){
   const A=S.ap;settleAll();
   return backBtn("U.sub=null;render()",'Mais')+hero('Palpites com fichas','Brincadeira da galera, sem dinheiro')+
@@ -2235,7 +2462,7 @@ function demo(){
   const rnd=Math.random;
   const mk=(tipo,adv,dias,n,fmt)=>{const d=S.duplas[0],t0=Date.now()-dias*864e5,on=tipo==='jogo'?adv.split('/').map(x=>x.trim()):[],s={id:uid(),tipo,dupla:d.id,pn:[d.p1,d.p2],adv,on,first:'n',sp0:'a',op0:'c',lr:'ab',fmt:fmt||'set6',meta:tipo==='treino'?{ac:'sq',n:40}:null,evt:tipo==='jogo'?'Open de Verão':'',data:new Date(t0).toLocaleDateString('sv'),by:'Técnico (exemplo)',ev:[],set:1,sets:[],fim:true,notes:'',ts:t0};
     let i=0;const add=e=>{e.id=uid();e.ts=t0+(i++)*15000;e.u='local';e.set=tipo==='jogo'?tstate(s).sets.length+1:1;s.ev.push(e)};
-    const one=(force)=>{const ac=ACTS[Math.floor(rnd()*6)].k,x=rnd(),opp=tipo==='jogo'&&rnd()<.45,pl=opp?(rnd()<.5?'c':'d'):(rnd()<.5?'a':'b');
+    const one=(force)=>{const ac=ACTS[Math.floor(rnd()*ACTS.length)].k,x=rnd(),opp=tipo==='jogo'&&rnd()<.45,pl=opp?(rnd()<.5?'c':'d'):(rnd()<.5?'a':'b');
       let r=x<.3?'p':x<.7?'n':'e';if(force&&r==='n')r=rnd()<.55?'p':'e';if(ac==='df'&&r==='p')r='n';
       const e={pl,ac,r};if(!opp)e.lad=pl==='a'?'E':'D';if(r==='e'&&ac!=='sq')e.ef=rnd()<.7?'nf':'f';
       const o=detOpts(e);if(o.length&&rnd()<.6)e.det=o[Math.floor(rnd()*o.length)];
@@ -2243,7 +2470,7 @@ function demo(){
       if(ac!=='df'&&rnd()<.6){e.x=.1+rnd()*.8;e.y=opp?.55+rnd()*.4:.05+rnd()*.4}add(e)};
     if(tipo==='jogo'){let g=0;while(!tstate(s).end&&g++<900){if(rnd()<.45)one(false);one(true)}syncScore(s)}else for(let k=0;k<n;k++)one(false);
     S.sessions.push(s)};
-  mk('treino','Saque e devolução',9,60);mk('jogo','Carla / Duda',7,0,'md3');mk('treino','Smash e voleio',4,55);mk('jogo','Enzo / Fer',2,0,'set6');
+  mk('treino','Saque e devolução',9,60);mk('jogo','Carla / Duda',7,0,'md3');mk('treino','Smash e voleio',4,55);mk('jogo','Enzo / Fer',2,0,'set6');S.sessions.forEach((x,i)=>{x.carga={min:55+i*10,pse:6+i%3,dor:'Sem dor',dorN:0};if(x.tipo==='treino'){x.bloco=i%2?'tatica':'tecnica';x.objetivo='Devolução no centro'}});
   const NJ=[['Ana',4],['Beto',3],['Carla',5],['Duda',2],['Enzo',3],['Fer',4],['Gabi',1],['Lu',2],['Rafa',5],['Téo',3],['Léo',2],['Caio',4]];
   S.jog=NJ.map(([n,nv])=>({id:uid(),n,nv}));S.pres={data:today(),ids:S.jog.slice(0,10).map(j=>j.id)};
   const A={id:uid(),nome:'Super 8 de sábado',data:today(),alvo:6,jog:S.jog.slice(0,8).map(j=>j.id),tipo:'super8',ts:Date.now()};A.rod=amerRounds(A.jog);
@@ -2298,9 +2525,10 @@ const MAN=[
 ['var(--c-duplas)','users','Cadastrar as duplas e a turma','Primeiro passo de tudo',`<ol><li>Para o scout e os torneios, abra <b>Mais › Duplas</b> e cadastre os dois jogadores de cada dupla.</li><li>Para a turma do dia, abra a aba <b>Turma</b> e toque em <b>Jogador</b>. Informe o nome e a categoria (Iniciante, D, C, B, A ou Pro).</li></ol><div class="dica">A categoria serve para equilibrar o sorteio de duplas.</div>`],
 ['var(--c-scout)','ball','Começar um jogo ou treino','Início › Novo jogo ou treino',`<ol><li>Toque em <b>Novo jogo ou treino</b>.</li><li>No jogo, informe os adversários e o formato: 1 set de 6 games, set curto de 4, melhor de 3 com super tie-break de 10, ou melhor de 3 completo.</li><li>Escolha quem saca primeiro e o primeiro sacador de cada dupla. Pela regra, cada dupla escolhe o seu, e depois os parceiros alternam.</li><li>No treino, você pode definir uma meta, como 30 saques.</li></ol>`],
 ['var(--c-placar)','chart','Placar oficial','Aba Placar, ponto a ponto',`<ol><li>Toque no lado da dupla que fez o ponto. O app conta 15, 30 e 40, fecha o game, o set e o jogo sozinho.</li><li>No 40 a 40 aparece <b>Ponto decisivo</b>: quem ganha leva o game, sem vantagem.</li><li>No 6 a 6 (ou 4 a 4 no set curto) começa o <b>tie-break</b> até 7. No 1 set a 1 do melhor de 3, o <b>super tie-break</b> até 10.</li><li>O app mostra quem saca, avisa <b>troca de lado</b> nos games ímpares e a cada 4 pontos do tie-break, e marca break point, set point e match point.</li><li>O sacador na quadra é outro? Toque em <b>Saque</b> para corrigir.</li></ol>`],
-['var(--c-treino)','timer','Registrar os lances (Scout)','O coração do app',`<ol><li>Na aba <b>Scout</b>, escolha o jogador que bateu na bola.</li><li>Toque no resultado: <b>Saque</b> (ace, em jogo, erro), <b>Devolução</b>, <b>Voleio</b>, <b>Smash</b>, <b>Lob e deixadinha</b> (winner, em jogo, erro) ou <b>Defesa</b>.</li><li>Winner e erro já contam o ponto no placar. Não precisa marcar duas vezes.</li><li>Errou o toque? Use <b>Desfazer</b>.</li></ol><div class="dica">O ponto no beach tennis dura de 3 a 5 segundos. Por isso tudo é um toque só, e os detalhes abaixo são opcionais.</div>`],
+['var(--c-treino)','timer','Registrar os lances (Scout)','O coração do app',`<ol><li>Na aba <b>Scout</b>, escolha o jogador que bateu na bola.</li><li>Toque no resultado: <b>Saque</b> (ace, em jogo, erro), <b>Devolução</b>, <b>Voleio</b>, <b>Smash</b>, <b>Gancho</b>, <b>Bloqueio</b>, <b>Lob e deixadinha</b> (winner, em jogo, erro) ou <b>Defesa</b>. Cada fundamento tem uma cor pastel fixa no app inteiro.</li><li>Winner e erro já contam o ponto no placar. Não precisa marcar duas vezes.</li><li>Errou o toque? Use <b>Desfazer</b>.</li></ol><div class="dica">O ponto no beach tennis dura de 3 a 5 segundos. Por isso tudo é um toque só, e os detalhes abaixo são opcionais.</div>`],
 ['var(--c-palp)','pin','Detalhes do lance','Opcional, logo após cada lance',`<ol><li>Em cada erro, marque se foi <b>não forçado</b> ou <b>forçado</b> pelo adversário. Isso separa o erro bobo do erro causado pela outra dupla.</li><li>Dê <b>nota de 0 a 3</b> para o saque e a devolução.</li><li>Escolha o tipo do golpe (cruzado, paralelo, no corpo, gancho) e onde a bola caiu em <b>Marcar na quadra</b>.</li></ol>`],
-['var(--c-scout)','chart','Números do técnico','Na tela inicial e ao abrir um jogo',`<ol><li><b>Pontos no saque e na devolução</b>: quanto a dupla ganha sacando e recebendo.</li><li><b>Games de saque confirmados e quebras</b>.</li><li><b>Pontos decisivos</b>: quantos 40 a 40 a dupla ganha.</li><li><b>Winners e erros não forçados</b> por jogador, box score, mapa da quadra, lado esquerdo e direito e os adversários.</li></ol>`],
+['var(--c-scout)','chart','Números do técnico','Na tela inicial e ao abrir um jogo',`<ol><li><b>Pontos no saque e na devolução</b>: quanto a dupla ganha sacando e recebendo.</li><li><b>Games de saque confirmados e quebras</b>.</li><li><b>Pontos decisivos e break points</b>: quantos 40 a 40 a dupla ganha, quantos break points salva sacando e converte devolvendo, sempre com a conta aberta.</li><li>Na aba <b>Resumo</b> ficam o essencial, a <b>carga da semana (PSE)</b> e o <b>treino técnico da semana</b>; fundamentos, mapa e sessões ficam nas abas ao lado, sem tela infinita.</li><li><b>Winners e erros não forçados</b> por jogador, box score, mapa da quadra, lado esquerdo e direito e os adversários.</li></ol>`],
+['var(--c-caixa)','chart','Carga, corpo e base científica','PSE, dor e fontes',`<ol><li>Ao encerrar um jogo ou treino, informe <b>minutos</b> e <b>esforço de 0 a 10 (PSE)</b>. O app soma a carga da semana e avisa se subir de uma vez.</li><li>Registre <b>dor</b> se houver (ombro, cotovelo, joelho, tornozelo). Dor que volta pede profissional; o app não diagnostica.</li><li>Em <b>Mais › Base científica</b> estão as fontes do que o app usa, sem meta inventada.</li></ol>`],
 ['var(--c-turma)','users','Turma do dia','Aba Turma',`<ol><li><b>Presença</b>: marque quem veio e mande a lista no WhatsApp.</li><li><b>Sorteio</b>: o app forma duplas equilibradas pela categoria. Salve como duplas ou já comece o Rei da quadra.</li><li><b>Americano</b>: o parceiro muda a cada rodada, e o ranking é individual. Com 8 jogadores vira o Super 8.</li><li><b>Racha</b>: informe o valor da quadra e o app divide pelos presentes, cobra no WhatsApp e lança no caixa.</li><li><b>Ranking</b>: soma todos os americanos da turma.</li></ol>`],
 ['var(--c-torneios)','trophy','Torneios','Aba Torneios',`<ol><li>Toque em <b>Novo</b> e escolha: <b>Grupos e mata-mata</b>, <b>Pontos corridos</b> ou <b>Mata-mata</b>.</li><li>Escolha o formato dos jogos e as duplas. As chaves e a tabela se montam sozinhas.</li><li>Lance os games de cada set, ou jogue o placar ponto a ponto e o resultado volta para o torneio.</li><li>A tabela desempata por vitórias, saldo de sets e saldo de games.</li></ol>`],
 ['var(--c-tv)','tv','Placar na TV','Mostre o jogo numa tela grande',`<ol><li>Abra o link do app no navegador da TV e acrescente <b>#tv</b> no final do endereço.</li><li>Com jogo ao vivo, a TV mostra o placar de tênis: sets, games, pontos e quem saca. Sem jogo, alterna tabela, próximos jogos, resultados e palpites.</li></ol>`],
