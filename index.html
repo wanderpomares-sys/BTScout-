@@ -1194,6 +1194,31 @@ nav{z-index:6;background:#FFFFFF;bottom:calc(10px + env(safe-area-inset-bottom))
  nav{bottom:16px}
  #orientador{bottom:24px}#ori-btn{bottom:24px}#toast{bottom:28px}
 }
+
+.ip{margin:4px 0 10px;padding-left:22px;line-height:1.8}
+/* logo do login com a imagem do app */
+.lg-logo,#login .lg-logo{background:#072B22 url(icon.svg?v=3) center/cover no-repeat!important}
+.lg-logo svg{display:none}
+/* celular: início cabe numa tela só (topo, instalar e atalhos) */
+@media (max-width:700px){
+ .hh{min-height:0!important;padding:calc(14px + env(safe-area-inset-top)) 16px 22px!important;gap:14px;margin-bottom:12px!important}
+ .hh h1{font-size:34px!important;margin:2px 0 4px!important}
+ .hh .gr{font-size:13px!important}.hh .ar{font-size:12.5px!important}
+ .hh .ct .btn{min-height:46px!important;font-size:15px!important}
+ .hh .ball3d{width:64px!important;height:64px!important}
+ .inst{padding:9px 12px!important;margin:6px 0 10px!important;border-radius:18px!important;gap:10px!important}
+ .inst .ii{width:38px!important;height:38px!important;border-radius:12px!important}
+ .inst b{font-size:14.5px!important}.inst small{font-size:11.5px!important}
+ .inst .btn{min-height:38px!important;padding:0 14px!important}
+ .qa{gap:8px!important}
+ .qa button{padding:9px 2px 8px!important;gap:6px!important;font-size:12px!important;border-radius:18px!important}
+ .qa .ci{width:40px!important;height:40px!important;border-radius:14px!important}
+ .qa .ci svg{width:21px;height:21px}
+}
+@media (max-width:700px) and (max-height:760px){
+ .hh h1{font-size:30px!important}
+ .hh .ar{display:none}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -2419,7 +2444,7 @@ function vMais0(){
   ${ROLE==='torcedor'?'':`<h2>Estatísticas e ciência</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','var(--c-scout)')}${T('ciencia','chart','Base científica','Fontes, carga PSE e prevenção','var(--c-caixa)')}</div>`}
   <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'var(--c-duplas)')+`<button class="mt" style="--c:var(--c-eventos)" onclick="go('eventos')"><span class="ci">${ic('party',24)}</span><b>Eventos</b><span class="sb">Churrasco, festa, confraternização</span></button>`}${T('ag','cal','Agenda de quadras',prox?prox+' à frente':'Nada marcado','var(--c-ag)')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','var(--c-msg)')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','var(--c-eq)')}${T('conta','users','Conta e acesso',CL_ON()?'Duplas, técnicos e código':'Entrar e guardar na nuvem','var(--c-conta)')}</div>
   <h2>Comunidade</h2><div class="mg">${T('galeria','img','Galeria da arena','Álbuns, campeões e telão','var(--c-turma)')}${T('res','trophy','Resultados','Campeonatos publicados','var(--c-torneios)')}${T('busca','chat','Procuro dupla','Mural de anúncios','var(--c-palp)')}</div>
-  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','var(--c-ag)')}${T('legal','book','Privacidade e termos','Política, regras e excluir conta','var(--c-eq)')}${standalone()||telaLarga()?'':`<button class="mt" style="--c:var(--c-scout)" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div><details class="fold"><summary>Foto do jogador e galeria</summary><div class="card" style="box-shadow:none"><div class="mut sm">A foto é <b>opcional</b>: o app lembra uma vez e depois deixa você em paz. Sem foto, aparece a inicial. Em <b>Mais › Galeria da arena</b> ficam os álbuns por campeonato, o quadro de campeões e os participantes. O <b>gestor da arena</b> escolhe o formato (carrossel, grade, mosaico, quadro de campeões ou slideshow) e o que roda no telão ao lado do placar. Fotos ficam neste aparelho.</div></div></details><details class="fold"><summary>Orientador</summary><div class="card" style="box-shadow:none"><div class="mut sm">O orientador mostra o que fazer primeiro no seu perfil. Toque em <b>Desativar</b> para desligar e no botão <b>?</b> para reativar quando quiser.</div></div></details>${supCard()}`}
+  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','var(--c-ag)')}${T('legal','book','Privacidade e termos','Política, regras e excluir conta','var(--c-eq)')}${semInstalar()?'':`<button class="mt" style="--c:var(--c-scout)" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div><details class="fold"><summary>Foto do jogador e galeria</summary><div class="card" style="box-shadow:none"><div class="mut sm">A foto é <b>opcional</b>: o app lembra uma vez e depois deixa você em paz. Sem foto, aparece a inicial. Em <b>Mais › Galeria da arena</b> ficam os álbuns por campeonato, o quadro de campeões e os participantes. O <b>gestor da arena</b> escolhe o formato (carrossel, grade, mosaico, quadro de campeões ou slideshow) e o que roda no telão ao lado do placar. Fotos ficam neste aparelho.</div></div></details><details class="fold"><summary>Orientador</summary><div class="card" style="box-shadow:none"><div class="mut sm">O orientador mostra o que fazer primeiro no seu perfil. Toque em <b>Desativar</b> para desligar e no botão <b>?</b> para reativar quando quiser.</div></div></details>${supCard()}`}
 function vApGlobal(){
   const A=S.ap;settleAll();
   return backBtn("U.sub=null;render()",'Mais')+hero('Palpites com fichas','Brincadeira da galera, sem dinheiro')+
@@ -2493,29 +2518,39 @@ function demo(){
 /* ===== instalar o app (PWA) ===== */
 let DIP=null;
 const telaLarga=()=>{try{return matchMedia('(min-width:900px)').matches}catch(e){return false}};
-const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}};
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const embutido=()=>{try{return window.top!==window.self}catch(e){return true}};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;try{render()}catch(x){}});
+/* instalar só em celular e tablet; some depois de instalado */
+const movel=()=>{try{const ua=navigator.userAgent||'';return /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle|Opera Mini|IEMobile/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(navigator.userAgentData&&navigator.userAgentData.mobile===true)}catch(e){return false}};
+const instalado=()=>{try{return localStorage.getItem('bt_instalado')==='1'}catch(e){return false}};
+const marcarInstalado=()=>{try{localStorage.setItem('bt_instalado','1')}catch(e){}};
+const semInstalar=()=>standalone()||!movel()||instalado();
+try{if(standalone())marcarInstalado()}catch(e){}
+let APPI=0;
+try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length){marcarInstalado();try{render()}catch(x){}}else if(!standalone()&&instalado()&&!APPI){try{localStorage.removeItem('bt_instalado')}catch(x){}try{render()}catch(x){}}}).catch(()=>{})}catch(e){}
+function instOk(){marcarInstalado();try{closeM()}catch(e){}render()}
+const instBtn=(st)=>semInstalar()?'':`<button class="btn full" style="${st||''}" onclick="instalar()">${ic('dl',18)} Instalar o app no celular</button>`;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;try{localStorage.removeItem('bt_instalado')}catch(x){}try{render()}catch(x){}});
 try{matchMedia('(min-width:900px)').addEventListener('change',()=>{try{render()}catch(x){}})}catch(e){}
-window.addEventListener('appinstalled',()=>{DIP=null;try{closeM();render();toast('App instalado!')}catch(x){}});
+window.addEventListener('appinstalled',()=>{APPI=1;DIP=null;marcarInstalado();try{closeM();render();toast('App instalado!')}catch(x){}});
 function instalar(){
-  if(DIP){DIP.prompt();DIP.userChoice.catch(()=>{}).then(()=>{DIP=null;try{closeM()}catch(x){}render()});return}
+  if(DIP){DIP.prompt();DIP.userChoice.catch(()=>{}).then(r=>{if(r&&r.outcome==='accepted'){marcarInstalado();toast('Instalando o BT Scout...')}else toast('Tudo bem, você pode instalar depois');DIP=null;try{closeM()}catch(x){}render()});return}
   instModal()}
 function instCard(){
-  if(standalone()||telaLarga())return'';
-  return`<div class="inst"><span class="ii">${ic('dl',24)}</span><div style="flex:1;min-width:0"><b>Instale o app</b><small>Abre em tela cheia e funciona sem internet.</small></div><button class="btn sm" onclick="instalar()">Instalar</button></div>`}
+  if(semInstalar())return'';
+  return`<div class="inst"><span class="ii">${ic('dl',24)}</span><div style="flex:1;min-width:0"><b>Instale o BT Scout</b><small>Abre pelo ícone na tela do celular, como um app.</small></div><button class="btn sm" onclick="instalar()">Instalar app</button></div>`}
 function instModal(){
   const passos=embutido()
-    ?`<div class="stp"><i>1</i><div>Esta página está aberta dentro de outro app. Copie o link do BT Scout e abra direto no <b>Chrome</b> (Android) ou no <b>Safari</b> (iPhone).</div></div><div class="stp"><i>2</i><div>Depois volte aqui e toque em <b>Instalar</b>.</div></div>`
+    ?`<ol class="ip"><li>Esta página está aberta dentro de outro app. Copie o link do BT Scout.</li><li>Abra direto no <b>Chrome</b> (Android) ou no <b>Safari</b> (iPhone).</li><li>Toque em <b>Instalar o app no celular</b>.</li></ol>`
     :isIOS()
-    ?`<div class="stp"><i>1</i><div>No <b>Safari</b>, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).</div></div><div class="stp"><i>2</i><div>Role e toque em <b>Adicionar à Tela de Início</b>.</div></div><div class="stp"><i>3</i><div>Toque em <b>Adicionar</b>. O ícone do BT Scout aparece na sua tela.</div></div>`
-    :`<div class="stp"><i>1</i><div>No <b>Chrome</b>, toque no menu <b>⋮</b> (três pontinhos, no canto de cima).</div></div><div class="stp"><i>2</i><div>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</div></div><div class="stp"><i>3</i><div>Confirme. O ícone do BT Scout aparece na sua tela.</div></div>`;
-  modal('Instalar o BT Scout',`<div class="row" style="gap:14px;align-items:center;margin-bottom:8px"><img src="icon.svg?v=2" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(209,16,111,.28)" onerror="this.style.display='none'"><div class="mut">Fica na tela do celular como um app de verdade.</div></div>
-  <div class="card flat" style="margin:8px 0">• Abre em tela cheia, sem barra do navegador<br>• Funciona mesmo sem internet na quadra<br>• Atualiza sozinho quando há novidade</div>
+    ?`<ol class="ip"><li>Abra este app no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (quadrado com seta para cima)</li><li>Toque em <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol>`
+    :`<ol class="ip"><li>Abra no <b>Chrome</b></li><li>Toque no menu <b>⋮</b> no canto de cima</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li></ol>`;
+  modal(isIOS()?'Instalar no iPhone':'Instalar o app',`<div class="row" style="gap:14px;align-items:center;margin-bottom:8px"><img src="icon.svg?v=3" alt="" width="56" height="56" style="border-radius:16px;box-shadow:0 8px 18px rgba(7,43,34,.35)" onerror="this.style.display='none'"><div class="mut">Abre pelo ícone na tela do celular, como um app, e funciona sem internet na quadra.</div></div>
   ${DIP?`<button class="btn full" onclick="instalar()">${ic('dl',18)} Instalar agora</button>`:passos}
-  <button class="btn sec full" style="margin-top:8px" onclick="closeM()">Agora não</button>`)}
-setTimeout(()=>{try{if(!ROLE_SET)return;if(standalone()||telaLarga()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('bt_inst'))return;localStorage.setItem('bt_inst','1');instModal()}catch(e){}},1800);
+  <button class="btn gold full" style="margin-top:8px" onclick="instOk()">Já instalei</button>
+  <button class="btn sec full" style="margin-top:8px" onclick="closeM()">Fechar</button>`)}
+setTimeout(()=>{try{if(!ROLE_SET)return;if(semInstalar()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('bt_inst'))return;localStorage.setItem('bt_inst','1');instModal()}catch(e){}},1800);
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido()){const tinhaControle=!!navigator.serviceWorker.controller;let recarregou=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinhaControle&&!recarregou){recarregou=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}}catch(e){}
 
 /* ===== manual ===== */
@@ -2540,7 +2575,7 @@ const MAN=[
 ['var(--c-conta)','users','Conta e acesso do técnico','Login, código da dupla e autorização',`<ol><li>Em <b>Mais › Conta e acesso</b>, entre com e-mail e senha (ou Google).</li><li>O jogador ativa a dupla e recebe um <b>código</b>. O parceiro entra com o código.</li><li>O técnico pede acesso com o código, e os jogadores aprovam. Autorizou uma vez, fica autorizado até revogar.</li></ol>`],
 ['var(--c-msg)','share','Relatórios e vídeo','CSV, PDF e lances no vídeo',`<ol><li>Abra um jogo ou treino e toque em <b>CSV</b> ou <b>PDF</b>.</li><li>Ao começar a gravar, toque em <b>Começou</b>. Depois cole o link do vídeo, e cada lance ganha um botão que abre o vídeo naquele momento.</li></ol>`],
 ['var(--c-eq)','gear','Equipe, perfil e backup','Mais › Equipe e dados',`<ol><li>Informe o nome da arena ou da turma, o técnico e os auxiliares.</li><li>Escolha o perfil deste aparelho: gestor da arena, treinador, jogador ou torcedor.</li><li>Faça backup e use <b>Carregar exemplo</b> para treinar com dados de mentirinha.</li></ol>`],
-['var(--c-scout)','dl','Instalar no celular','Vira um app de verdade',`<ol><li>Toque em <b>Instalar</b> na tela inicial.</li><li>Android: confirme. iPhone: Compartilhar › Adicionar à Tela de Início.</li></ol>`]
+['var(--c-scout)','dl','Instalar no celular','Vira um app de verdade',`<ol><li>O botão <b>Instalar o app no celular</b> fica na tela de entrada e no cartão do Início até o app ser instalado. No computador ele não aparece: o app abre no navegador.</li><li>Android: toque em Instalar. iPhone: abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</li></ol>`]
 ];
 function vManual(){
   return backBtn("U.sub=null;render()",'Mais')+hero('COMO USAR O APP','Manual do BT Scout · aprenda em poucos minutos')+
@@ -2556,13 +2591,13 @@ const ROLES={
 function perfilPicker(){
   const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
   el.className='pov';
-  el.innerHTML=`<div class="pin"><img src="icon.svg?v=2" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(209,16,111,.28)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>
+  el.innerHTML=`<div class="pin"><img src="icon.svg?v=3" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(7,43,34,.35)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>${instBtn('margin:0 0 12px')}
   ${Object.entries(ROLES).map(([k,r])=>`<button class="pc ${ROLE_SET&&ROLE===k?'on':''}" style="--c:${r.c}" onclick="escolherPerfil('${k}')"><span class="ci">${ic(r.i,26)}</span><span style="flex:1;min-width:0"><b>${r.n}</b><small>${r.d}</small><em>${r.v}</em></span></button>`).join('')}
   ${ROLE_SET?`<button class="btn sec full" style="margin-top:6px" onclick="document.getElementById('perfilov').remove()">Cancelar</button>`:''}</div>`}
 function escolherPerfil(k){
   const novo=!ROLE_SET;setRole(k);const el=document.getElementById('perfilov');if(el)el.remove();
   toast('Perfil: '+ROLES[k].n);
-  if(novo)setTimeout(()=>{try{if(standalone()||telaLarga()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('bt_inst'))return;localStorage.setItem('bt_inst','1');instModal()}catch(e){}},900)}
+  if(novo)setTimeout(()=>{try{if(semInstalar()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('bt_inst'))return;localStorage.setItem('bt_inst','1');instModal()}catch(e){}},900)}
 if(!ROLE_SET){if(ROLE==='dono'&&false){}setTimeout(perfilPicker,50)}
 /* ===== nuvem: login, duplas, autorização do técnico e sincronização (Supabase) ===== */
 const SBU='https://ibfghedgyxvyredykluq.supabase.co',SBK='sb_publishable_aYmNNwzu9n2yQLRIwsvbBg_QE56XdsK';
@@ -2623,7 +2658,7 @@ function showLogin(keep){
   <div id="lg_m" class="mut sm" style="min-height:20px;margin:8px 0"></div>
   <div class="row"><button class="btn" style="flex:1" onclick="lgEntrar()">Entrar</button><button class="btn sec" style="flex:1" onclick="lgCriar()">Criar conta</button></div>
   <button class="btn sec full sm" style="margin-top:8px" onclick="lgReset()">Esqueci a senha</button>
-  <button class="btn sec full sm" style="margin-top:8px" onclick="lgPular()">Usar sem login (só neste aparelho)</button>
+  ${instBtn('margin-top:8px')}<button class="btn sec full sm" style="margin-top:8px" onclick="lgPular()">Usar sem login (só neste aparelho)</button>
   <div class="mut sm" style="text-align:center;margin-top:12px">Ao criar conta você aceita os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</div></div>`;
   document.body.appendChild(el)}
 const lgMsg=(t,bad)=>{const e=$('#lg_m');if(e){e.textContent=t;e.style.color=bad?'var(--adv)':''}};
