@@ -1573,6 +1573,46 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -12px rgba(74,20,30,.
 .home1 .hl small,.home1 .hl em{font-size:11px}
 .anl-b button{font-size:11.5px}
 }
+
+/* ===== barra inferior solida (22/12/2026, defeito apontado por ele) =====
+   A faixa de botoes flutuava sobre a tela e atras aparecia pedaco do
+   conteudo ("Analise" cortada). Agora: barra encostada embaixo, largura
+   total, opaca; a rolagem e da area acima dela, nada passa atras. */
+@media (max-width:899px){
+:root{--navh:calc(88px + env(safe-area-inset-bottom))}
+html,body{height:100dvh;overflow:hidden}
+body::after{display:none!important}
+#app{height:calc(100dvh - var(--navh));overflow-y:auto;overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ box-sizing:border-box;padding-bottom:16px;scrollbar-width:none}
+#app::-webkit-scrollbar{display:none}
+nav{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;margin:0;
+ height:var(--navh);box-sizing:border-box;flex-direction:row;
+ border-radius:22px 22px 0 0;border:0;border-top:1px solid var(--line);
+ background:#FFFFFF;box-shadow:0 -10px 28px -14px rgba(6,26,58,.35);
+ padding:9px 8px calc(8px + env(safe-area-inset-bottom));gap:5px}
+nav button.on{transform:translateY(-3px)}
+nav button:active{transform:translateY(-1px)}
+.home1{height:100%!important}
+#toast{bottom:calc(var(--navh) + 14px)}
+#orientador{bottom:calc(var(--navh) + 12px)!important}
+#ori-btn{bottom:calc(var(--navh) + 12px)}
+}
+@media (max-width:899px) and (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) nav{background:#0E2138;border-top-color:rgba(255,255,255,.14)}}
+@media (max-width:899px){
+:root[data-theme="dark"] nav{background:#0E2138;border-top-color:rgba(255,255,255,.14)}}
+/* celular baixo: inicio inteiro acima da barra, com respiro de verdade */
+@media (max-width:899px) and (max-height:700px){
+.home1{gap:6px}
+.home1 .qa button{height:68px!important}
+.home1 .hl div{height:70px}
+.home1 .card.ult{min-height:68px}
+}
+/* celular estreito: "Foco: Devolucao" nao pode cortar */
+@media (max-width:380px){
+.anl-f{gap:6px;font-size:11px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1655,15 +1695,15 @@ function showMsg(t,title){modal(title||'Mensagem',`<textarea id="m_t" rows="11" 
 const NAVI=[['scout','home','Início'],['turma','users','Turma'],['torneios','trophy','Torneios'],['caixa','wallet','Caixa'],['mais','grid','Mais']];
 const NAVC={scout:'var(--c-scout)',turma:'var(--c-turma)',torneios:'var(--c-torneios)',caixa:'var(--c-caixa)',mais:'var(--c-mais)'};
 function buildNav(){$('#nav').innerHTML=NAVI.filter(n=>(n[0]!=='caixa'||can('fin'))&&(n[0]!=='scout'||ROLE!=='torcedor')).map(([k,i,n])=>`<button data-t="${k}" style="--c:${NAVC[k]}" onclick="go('${k}')" aria-label="${n}"><span class="ib">${ic(i,23)}</span><span class="nl">${n}</span></button>`).join('')}
-function go(t){U.tab=t;U.sub=null;U.tview=null;U.eview=null;U.cview=null;U.homeDet=false;render();scrollTo(0,0)}
+function go(t){U.tab=t;U.sub=null;U.tview=null;U.eview=null;U.cview=null;U.homeDet=false;render();scrollTo(0,0);const _a=$('#app');if(_a)_a.scrollTop=0}
 function render(){
-  const y=scrollY;
+  const _a=$('#app'),y=_a?_a.scrollTop:0,wy=scrollY;
   const f={scout:vScout,turma:vTurma,torneios:vTorneios,eventos:vEventos,caixa:vCaixa,mais:vMais}[U.tab]||vScout;
   $('#app').innerHTML=f();
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===U.tab));
   try{const h=document.querySelector('#app .hero'),cs=getComputedStyle(h||document.querySelector('#nav button.on')||document.body),k=h?'--hc':'--c';
     document.body.style.setProperty('--tc',(cs.getPropertyValue(k)||'#6C98FF').trim());document.body.style.setProperty('--tc2',((h&&cs.getPropertyValue('--hc2'))||'#FFC21A').trim())}catch(e){}
-  save();scrollTo(0,y);if(window.oriRender)oriRender();
+  save();scrollTo(0,wy);if(_a)_a.scrollTop=y;if(window.oriRender)oriRender();
 }
 function rerender(){if($('#modal').innerHTML)return;render();if(U.tv)drawTV()}
 const chips=(arr,key,cur,extra)=>arr.map(([k,n])=>`<button class="chip ${cur===k?'on':''}" onclick="U['${key}']='${k}';${extra||''}render()">${n}</button>`).join(' ');
@@ -2032,7 +2072,7 @@ function vScout(){
   const F=filt(),J=F.filter(s=>s.tipo==='jogo'&&s.sets.length),vit=J.filter(s=>res(s).win).length,ra=tAgg(F);
   const cg=cargaSemana(all),foco=focoTreino(agg(done,false));
   h+=`<div class="anl"><div class="anl-h"><b>Análise</b><span>${J.length} jogos · ${vit}×${J.length-vit} · saque ${pcT(ra.sv)} · devolução ${pcT(ra.rt)}</span></div>
-  <div class="anl-b">${[['resumo','Resumo','chart'],['fund','Fundamentos','ball'],['mapa','Mapa','pin'],['sess','Sessões','list']].map(([k,n,i])=>`<button onclick="U.asec='${k}';U.homeDet=true;render();scrollTo(0,0)"><span class="ci">${ic(i,20)}</span>${n}</button>`).join('')}</div>
+  <div class="anl-b">${[['resumo','Resumo','chart'],['fund','Fundamentos','ball'],['mapa','Mapa','pin'],['sess','Sessões','list']].map(([k,n,i])=>`<button onclick="U.asec='${k}';U.homeDet=true;render();scrollTo(0,0);document.getElementById('app').scrollTop=0"><span class="ci">${ic(i,20)}</span>${n}</button>`).join('')}</div>
   <div class="anl-f"><button class="oriq" onclick="oriReativar()" aria-label="Reativar orientador de uso">?</button><span>${ic('timer',15)} Carga <b>${cg.atual} UA</b></span><span>${ic('target',15)} Foco: <b>${foco?esc(foco.c.n):'registre jogos'}</b></span></div></div>`;
   return h+'</div>'}
 
@@ -2860,7 +2900,7 @@ function vMsgHub(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Mensagens','Textos prontos para os grupos')+
   `<h2>Torneios</h2>`+(S.torneios.map(t=>`<div class="card go" onclick="msgT('${t.id}')"><div class="grow"><h3>${esc(t.nome)}</h3></div><span class="tag">escolher</span></div>`).join('')||'<div class="card flat mut">Sem torneios.</div>')+
   `<h2>Eventos</h2>`+(S.eventos.map(e=>`<div class="card go" onclick="msgE('${e.id}')"><div class="grow"><h3>${esc(e.nome)}</h3></div><span class="tag">escolher</span></div>`).join('')||'<div class="card flat mut">Sem eventos.</div>')}
-function setRole(r){ROLE=r;ROLE_SET=true;try{localStorage.setItem('bt_role',r)}catch(e){}buildNav();if(!can('fin')&&U.tab==='caixa')U.tab=ROLE==='torcedor'?'torneios':'scout';if(ROLE==='torcedor'&&U.tab==='scout')U.tab='torneios';U.sub=null;render();scrollTo(0,0)}
+function setRole(r){ROLE=r;ROLE_SET=true;try{localStorage.setItem('bt_role',r)}catch(e){}buildNav();if(!can('fin')&&U.tab==='caixa')U.tab=ROLE==='torcedor'?'torneios':'scout';if(ROLE==='torcedor'&&U.tab==='scout')U.tab='torneios';U.sub=null;render();scrollTo(0,0);const _a=$('#app');if(_a)_a.scrollTop=0}
 function vEq(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Equipe e dados',syncLabel())+
   `<div class="card"><h3>Sincronização</h3><div class="mut sm">${CL_ON()?'Seus dados ficam na nuvem e acompanham sua conta em qualquer aparelho. Técnicos só veem as estatísticas das duplas que autorizarem. Gerencie em <b>Mais → Conta e acesso</b>.':'Sem login, os dados ficam só neste aparelho. Entre em <b>Mais → Conta e acesso</b> para guardar na nuvem e liberar técnicos.'}</div></div>
