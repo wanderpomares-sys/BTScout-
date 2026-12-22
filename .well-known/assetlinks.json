@@ -1,8 +1,15 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "br.com.btscout.twa",
-    "sha256_cert_fingerprints": ["45:F3:F8:93:ED:FD:F8:B4:71:76:9B:DD:82:57:40:A1:6F:C8:0D:06:1C:ED:A3:B6:CD:82:F0:53:CB:C5:EC:B7"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.btscout.twa",
+      "sha256_cert_fingerprints": [
+        "D1:D6:50:80:2F:17:BC:2D:36:04:42:C0:FC:A0:F3:25:6E:AA:A4:05:F4:BC:59:F3:44:67:AE:D8:38:AC:2B:A3",
+        "45:F3:F8:93:ED:FD:F8:B4:71:76:9B:DD:82:57:40:A1:6F:C8:0D:06:1C:ED:A3:B6:CD:82:F0:53:CB:C5:EC:B7"
+      ]
+    }
   }
-}]
+]
