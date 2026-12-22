@@ -1230,6 +1230,11 @@ body.ori-on #app{padding-bottom:150px}
  .pc .ci{width:40px!important;height:40px!important}
  .pc em{display:none!important}
 }
+@media (max-width:700px){
+ .hh h1 br{display:none}
+ .hh h1{font-size:30px!important}
+ .hh{gap:10px!important;padding-bottom:18px!important}
+}
 /* logo do login com a imagem do app */
 .lg-logo,#login .lg-logo{background:#071B2B url(icon.svg?v=3) center/cover no-repeat!important}
 .lg-logo svg{display:none}
@@ -2577,7 +2582,7 @@ function instalar(){
   instModal()}
 function instCard(){
   if(semInstalar())return'';
-  return`<div class="inst"><span class="ii">${ic('dl',24)}</span><div style="flex:1;min-width:0"><b>Instale o BT Scout</b><small>Abre pelo ícone na tela do celular, como um app.</small></div></div><div class="instrow" style="margin:-4px 0 10px"><button class="btn inst1" onclick="instalar()">${ic('dl',18)} Instalar app</button>${gplayBtn()}</div>`}
+  return`<div class="instrow" style="margin:2px 0 12px"><button class="btn inst1" onclick="instalar()">${ic('dl',18)} Instalar app</button>${gplayBtn()}</div>`}
 function instModal(){
   const passos=embutido()
     ?`<ol class="ip"><li>Esta página está aberta dentro de outro app. Copie o link do BT Scout.</li><li>Abra direto no <b>Chrome</b> (Android) ou no <b>Safari</b> (iPhone).</li><li>Toque em <b>Instalar o app no celular</b>.</li></ol>`
