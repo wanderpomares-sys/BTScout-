@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.com.btscout.twa",
+    "sha256_cert_fingerprints": ["45:F3:F8:93:ED:FD:F8:B4:71:76:9B:DD:82:57:40:A1:6F:C8:0D:06:1C:ED:A3:B6:CD:82:F0:53:CB:C5:EC:B7"]
+  }
+}]
