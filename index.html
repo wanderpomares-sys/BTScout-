@@ -3090,7 +3090,7 @@ async function cloudStart(u){
   try{CL.sb.channel('bt-'+MY).on('postgres_changes',{event:'*',schema:'public',table:'bt_sessoes'},p=>{
     if(p.eventType==='DELETE'||!p.new)return;if(applyRemote(p.new)){norm();rerender()}}).subscribe()}catch(e){}
   toast('Conectado: '+(u.email||''));
-  try{rerender()}catch(e){}
+  try{render()}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudOn()&&Date.now()-CL.t>30000)loadAll()});
 setInterval(()=>{if(document.visibilityState==='visible'&&cloudOn()&&Date.now()-CL.t>90000)loadAll()},30000);
@@ -3140,11 +3140,11 @@ const contaFoto=()=>{const m=(CL.user&&CL.user.user_metadata)||{};return m.avata
 const contaNome=()=>{const m=(CL.user&&CL.user.user_metadata)||{};return m.full_name||m.name||m.nome||CL.nome||((CL.user&&CL.user.email)||'').split('@')[0]||'Minha conta'};
 const contaAv=(sz)=>{const f=contaFoto(),n=contaNome();return f?`<img class="acav" src="${esc(f)}" alt="" width="${sz}" height="${sz}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;acav&quot; style=&quot;width:${sz}px;height:${sz}px&quot;>${esc((n[0]||'C').toUpperCase())}</span>'">`:`<span class="acav" style="width:${sz}px;height:${sz}px">${esc((n[0]||'C').toUpperCase())}</span>`};
 function contaChip(){
-  if(!CL.sb)return'';
+  if(embutido()||!/^https?:/.test(location.protocol))return'';
   if(!CL.user)return`<button class="acct" onclick="showLogin()" aria-label="Entrar na conta"><span class="acav" style="width:24px;height:24px">${ic('users',14)}</span><b>Entrar</b></button>`;
   return`<button class="acct" onclick="contaSheet()" aria-label="Minha conta">${contaAv(24)}<b>${esc(contaNome().split(' ')[0])}</b></button>`}
 function contaCard(){
-  if(!CL.sb)return'';
+  if(embutido()||!/^https?:/.test(location.protocol))return'';
   if(!CL.user)return`<div class="card acc"><div class="row sp" style="gap:10px"><div><b>Sem login</b><div class="mut sm">Os dados ficam só neste aparelho.</div></div><button class="btn sm" onclick="showLogin()">Entrar</button></div></div>`;
   return`<div class="card acc"><div class="row" style="gap:12px;align-items:center">${contaAv(46)}<div style="flex:1;min-width:0"><b>${esc(contaNome())}</b><div class="mut sm" style="overflow:hidden;text-overflow:ellipsis">${esc(CL.user.email||'')}</div></div></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn sec sm" style="flex:1" onclick="U.tab='mais';U.sub='conta';render()">Conta e duplas</button><button class="btn dng sm" style="flex:1" onclick="ask('Sair da conta neste aparelho?','sair()')">Sair da conta</button></div></div>`}
 function contaSheet(){
