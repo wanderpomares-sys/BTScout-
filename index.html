@@ -1616,6 +1616,12 @@ nav button:active{transform:translateY(-1px)}
 .acct{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;font:600 13px var(--fb,inherit);cursor:pointer;align-self:flex-start;backdrop-filter:blur(6px)}
 .acav{display:inline-grid;place-items:center;border-radius:50%;object-fit:cover;background:#DCEAF8;color:#0A3D91;font-weight:800;flex:none}
 .card.acc{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chips .acct{margin-top:0}
+.acct.pfc .pfx{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#0A3D91;margin-left:2px}
+.card.pfcard{margin-bottom:12px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card))}
+.card.pfcard .ci{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:none;background:color-mix(in srgb,var(--c) 22%,#fff);color:var(--c)}
+.card.pfcard .btn{flex:none;background:var(--c);color:#fff}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -2004,7 +2010,7 @@ function vScoutFull(){
   const ls=U.live&&getS(U.live);
   if(ls&&!ls.del)return vLive(ls);
   const all=SS(),done=all.filter(s=>s.fim),tec=(S.eq.tec||'').split(' ')[0];
-  let h=`<div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>BT <br>Scout</h1><div class="ar">${esc(S.eq.arena||'Beach tennis: placar, scout e turma')} · ${syncLabel()}</div>${contaChip()}</div>
+  let h=`<div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>BT <br>Scout</h1><div class="ar">${esc(S.eq.arena||'Beach tennis: placar, scout e turma')} · ${syncLabel()}</div><div class="chips">${contaChip()}${perfilChip()}</div></div>
   <div class="ct">${can('scout')?`<button class="btn gold" style="flex:1" onclick="newSess()">${ic('plus',20)}Novo jogo ou treino</button>`:''}<button class="btn tvb" onclick="tvHelp()" aria-label="Placar na TV">${ic('tv',20)}</button></div></div>`;
   h+=instCard();
   all.filter(s=>!s.fim).forEach(s=>{const st=s.tipo==='jogo'?tstate(s):null;h+=`<div class="live"><span class="dot"></span><div class="grow" style="flex:1"><b>Ao vivo</b><div style="opacity:.8;font-size:14px">${s.tipo==='jogo'?'Jogo':'Treino'} · ${esc(dnS(s))}${s.adv?' × '+esc(s.adv):''}${st?' · '+[...st.sets.map(setTxt),st.ga+'-'+st.gb].join(' '):''}</div></div><button class="btn gold sm" onclick="U.live='${s.id}';U.pl='a';render()">Retomar</button></div>`});
@@ -2056,7 +2062,7 @@ function vScout(){
   if(ls&&!ls.del)return vLive(ls);
   if(U.homeDet)return backBtn("U.homeDet=false;render()",'Início')+vScoutFull();
   const all=SS(),done=all.filter(s=>s.fim),tec=(S.eq.tec||'').split(' ')[0];
-  let h=`<div class="home1"><div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>BT Scout</h1><div class="ar">${esc(S.eq.arena||'Beach tennis: placar, scout e turma')} · ${syncLabel()}</div>${contaChip()}</div>
+  let h=`<div class="home1"><div class="hh p-${periodo()}">${cena()}<div><div class="gr">${saudacao()}${tec?', '+esc(tec):''}</div><h1>BT Scout</h1><div class="ar">${esc(S.eq.arena||'Beach tennis: placar, scout e turma')} · ${syncLabel()}</div><div class="chips">${contaChip()}${perfilChip()}</div></div>
   <div class="ct">${can('scout')?`<button class="btn gold" style="flex:1" onclick="newSess()">${ic('plus',20)}Novo jogo ou treino</button>`:''}<button class="btn tvb" onclick="tvHelp()" aria-label="Placar na TV">${ic('tv',20)}</button></div></div>`;
   const vivos=all.filter(s=>!s.fim);
   vivos.slice(0,1).forEach(s=>{const st=s.tipo==='jogo'?tstate(s):null;h+=`<div class="live"><span class="dot"></span><div class="grow" style="flex:1"><b>Ao vivo</b><div style="opacity:.85;font-size:13px">${s.tipo==='jogo'?'Jogo':'Treino'} · ${esc(dnS(s))}${s.adv?' × '+esc(s.adv):''}${st?' · '+[...st.sets.map(setTxt),st.ga+'-'+st.gb].join(' '):''}</div></div><button class="btn gold sm" onclick="U.live='${s.id}';U.pl='a';render()">Retomar</button></div>`});
@@ -2870,7 +2876,7 @@ function vMais0(){
   const prox=S.ag.length+S.torneios.filter(t=>t.data>=today()).length+S.eventos.filter(e=>e.data>=today()).length;
   const T=(k,i,n,d,c)=>`<button class="mt" style="--c:${c}" onclick="U.sub='${k}';render()"><span class="ci">${ic(i,24)}</span><b>${n}</b><span class="sb">${d}</span></button>`;
   return`<div class="hero mh" data-t="mais"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><button class="pill" style="cursor:pointer;font:inherit" onclick="perfilPicker()" aria-label="Trocar perfil">${papel} ▾</button><span class="pill">${syncLabel()}</span></div></div></div>
-  ${contaCard()}<button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e palpites</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>40</div><div class="mp b"><small>ELES</small>30</div></div></button>
+  ${contaCard()}${perfilCard()}<button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e palpites</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>40</div><div class="mp b"><small>ELES</small>30</div></div></button>
   <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Palpites','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','var(--c-palp)')}${T('rei','crown','Rei ou Rainha da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','var(--c-rei)')}</div>
   ${ROLE==='torcedor'?'':`<h2>Estatísticas e ciência</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','var(--c-scout)')}${T('ciencia','chart','Base científica','Fontes, carga PSE e prevenção','var(--c-caixa)')}</div>`}
   <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'var(--c-duplas)')+`<button class="mt" style="--c:var(--c-eventos)" onclick="go('eventos')"><span class="ci">${ic('party',24)}</span><b>Eventos</b><span class="sb">Churrasco, festa, confraternização</span></button>`}${T('ag','cal','Agenda de quadras',prox?prox+' à frente':'Nada marcado','var(--c-ag)')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','var(--c-msg)')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','var(--c-eq)')}${T('conta','users','Conta e acesso',CL_ON()?'Duplas, técnicos e código':'Entrar e guardar na nuvem','var(--c-conta)')}</div>
@@ -3041,7 +3047,7 @@ const ROLES={
 function perfilPicker(){
   const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
   el.className='pov';
-  el.innerHTML=`<div class="pin"><img src="icon.svg?v=4" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(7,27,43,.35)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>${instBtn('margin:0 0 12px')}
+  el.innerHTML=`<div class="pin"><img src="icon.svg?v=4" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(7,27,43,.35)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Para trocar depois, toque no seu perfil no topo do Início.</p>${instBtn('margin:0 0 12px')}
   ${Object.entries(ROLES).map(([k,r])=>`<button class="pc ${ROLE_SET&&ROLE===k?'on':''}" style="--c:${r.c}" onclick="escolherPerfil('${k}')"><span class="ci">${ic(r.i,26)}</span><span style="flex:1;min-width:0"><b>${r.n}</b><small>${r.d}</small><em>${r.v}</em></span></button>`).join('')}
   ${ROLE_SET?`<button class="btn sec full" style="margin-top:6px" onclick="document.getElementById('perfilov').remove()">Cancelar</button>`:''}</div>`}
 function escolherPerfil(k){
@@ -3143,6 +3149,10 @@ function contaChip(){
   if(embutido()||!/^https?:/.test(location.protocol))return'';
   if(!CL.user)return`<button class="acct" onclick="showLogin()" aria-label="Entrar na conta"><span class="acav" style="width:24px;height:24px">${ic('users',14)}</span><b>Entrar</b></button>`;
   return`<button class="acct" onclick="contaSheet()" aria-label="Minha conta">${contaAv(24)}<b>${esc(contaNome().split(' ')[0])}</b></button>`}
+function perfilChip(){const r=ROLES[ROLE]||ROLES.dono;
+  return`<button class="acct pfc" onclick="perfilPicker()" aria-label="Trocar perfil (agora: ${esc(r.n)})"><span class="acav" style="width:24px;height:24px;background:color-mix(in srgb,${r.c} 30%,#fff);color:#0A2540">${ic(r.i,14)}</span><b>${esc(r.n)}</b><span class="pfx">Trocar</span></button>`}
+function perfilCard(){const r=ROLES[ROLE]||ROLES.dono;
+  return`<div class="card pfcard" style="--c:${r.c}"><div class="row" style="gap:12px;align-items:center"><span class="ci">${ic(r.i,24)}</span><div style="flex:1;min-width:0"><div class="mut sm">Seu perfil</div><b>${esc(r.n)}</b><div class="mut sm">${esc(r.d)}</div></div><button class="btn sm" onclick="perfilPicker()">Trocar perfil</button></div></div>`}
 function contaCard(){
   if(embutido()||!/^https?:/.test(location.protocol))return'';
   if(!CL.user)return`<div class="card acc"><div class="row sp" style="gap:10px"><div><b>Sem login</b><div class="mut sm">Os dados ficam só neste aparelho.</div></div><button class="btn sm" onclick="showLogin()">Entrar</button></div></div>`;
