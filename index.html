@@ -3047,7 +3047,7 @@ const ROLES={
 function perfilPicker(){
   const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
   el.className='pov';
-  el.innerHTML=`<div class="pin"><img src="icon.svg?v=4" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(7,27,43,.35)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Para trocar depois, toque no seu perfil no topo do Início.</p>${instBtn('margin:0 0 12px')}
+  el.innerHTML=`<div class="pin"><img src="icon.svg?v=4" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(7,27,43,.35)" onerror="this.style.display='none'"><h1>Como você vai usar o BT Scout?</h1><p class="mut">Escolha o seu perfil. Para trocar depois, toque no seu perfil no topo do Início ou em Mais.</p>${instBtn('margin:0 0 12px')}
   ${Object.entries(ROLES).map(([k,r])=>`<button class="pc ${ROLE_SET&&ROLE===k?'on':''}" style="--c:${r.c}" onclick="escolherPerfil('${k}')"><span class="ci">${ic(r.i,26)}</span><span style="flex:1;min-width:0"><b>${r.n}</b><small>${r.d}</small><em>${r.v}</em></span></button>`).join('')}
   ${ROLE_SET?`<button class="btn sec full" style="margin-top:6px" onclick="document.getElementById('perfilov').remove()">Cancelar</button>`:''}</div>`}
 function escolherPerfil(k){
