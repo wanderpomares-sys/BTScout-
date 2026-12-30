@@ -3369,5 +3369,360 @@ function oriRender(){
 
 buildNav();render();oriRender();hashTV();cloudBoot().then(ok=>{if(!ok)initSync()});
 </script>
+
+<!-- Guia de implantação interativo (30/12/2026): checklist + spotlight no elemento real -->
+<script>window.GUIA_IMPLANTACAO={"id": "bt-scout", "nome": "BT Scout", "etapas": [{"t": "Escolha o seu perfil", "tela": "Abertura / Mais", "txt": "Toque no seu perfil:<ul><li><b>Gestor da arena</b>: vê tudo e organiza a arena.</li><li><b>Treinador</b>: scout e estatísticas autorizadas.</li><li><b>Dupla ou jogador</b>: seus jogos, carreira e palpites.</li><li><b>Torcedor</b>: torneios e palpites, sem Caixa.</li></ul>Para trocar depois: perfil no topo do Início ou em <b>Mais</b>.", "alvo": "button[onclick*=\"perfilPicker\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais"}}, {"t": "Entre na conta (ou use sem login)", "tela": "Mais › Conta e acesso", "txt": "Toque em <b>Entrar ou criar conta</b>:<ul><li><b>Seu nome</b>: só para criar conta. Ex.: Ana Souza</li><li><b>E-mail</b>: o seu e-mail. Ex.: ana@email.com</li><li><b>Senha</b>: crie uma senha e guarde.</li></ul>Sem login funciona, mas os dados ficam só neste aparelho.", "alvo": "button[onclick*=\"showLogin\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais-conta"}}, {"t": "Nome da arena e equipe", "tela": "Mais › Equipe e dados", "txt": "Preencha e toque em <b>Salvar</b>:<ul><li><b>Nome da arena ou do time</b>. Ex.: Arena Central</li><li><b>Técnico</b>. Ex.: Carlos</li><li><b>Auxiliar ou estatístico</b>. Ex.: Marina</li></ul>", "alvo": "#e_r", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais-eq"}}, {"t": "Cadastre os jogadores da turma", "tela": "Turma › Jogador", "txt": "Toque em <b>Jogador</b> e preencha:<ul><li><b>Nome</b>. Ex.: Ana</li><li><b>Categoria</b>: Iniciante, D, C, B, A ou Pro.</li></ul>Toque em <b>Salvar</b>. A categoria equilibra o sorteio de duplas. Foto é opcional, ao editar o jogador.", "alvo": "#j_n", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:open-jogador"}}, {"t": "Cadastre as duplas", "tela": "Mais › Duplas › Nova", "txt": "Toque em <b>Nova</b> e preencha:<ul><li><b>Jogador 1</b>. Ex.: Carla</li><li><b>Jogador 2</b>. Ex.: Duda</li><li><b>Nome da dupla</b> (opcional).</li></ul>Toque em <b>Salvar</b>.", "alvo": "#f1", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:open-dupla"}}, {"t": "Código e técnico autorizado", "tela": "Mais › Conta e acesso", "txt": "Com conta, compartilhe o <b>código de acesso</b> com quem também registra. O técnico só vê estatística de dupla que <b>autorizar</b> — dá para revogar aqui.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais-conta"}}, {"t": "Turma do dia: presença", "tela": "Turma › Presença", "txt": "Marque quem chegou hoje. <b>Todos</b> marca a turma inteira; <b>Ninguém</b> limpa. A presença alimenta sorteio, americano e racha.", "alvo": "button[onclick*=\"togPres\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:turma-pres"}}, {"t": "Sorteio de duplas", "tela": "Turma › Sorteio", "txt": "Com a presença marcada, toque em <b>Sortear duplas</b>. O sorteio equilibra pela categoria: forte com menos experiente. Toque em <b>Salvar duplas</b> e mande a <b>Lista no WhatsApp</b>.", "alvo": "button[onclick*=\"sortear\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:turma-sorteio"}}, {"t": "Americano e Super 8", "tela": "Turma › Americano", "txt": "Preencha:<ul><li><b>Nome</b>. Ex.: Americano de sábado</li><li><b>Games</b> por jogo. Ex.: 6</li><li><b>Rodadas</b>. Ex.: 5</li></ul>Toque em <b>Montar as rodadas</b>. Com 8 presentes vira <b>Super 8</b>. Lance os placares e veja o ranking.", "alvo": "#am_n", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:turma-amer"}}, {"t": "Racha da quadra", "tela": "Turma › Racha", "txt": "Preencha:<ul><li><b>Quadra (R$)</b>. Ex.: 120</li><li><b>Bolas e extras (R$)</b>. Ex.: 20</li><li><b>Chave Pix</b> para receber (opcional).</li></ul>O app divide pelos presentes. Marque quem pagou, toque em <b>Cobrar no WhatsApp</b> e <b>Lançar no caixa</b>.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:turma-racha"}}, {"t": "Ranking e Rei/Rainha da quadra", "tela": "Turma › Ranking / Mais", "txt": "O <b>Ranking</b> da turma fecha o dia — mande no grupo. No <b>Rei ou Rainha da quadra</b> (em Mais), quem ganha fica, a fila anda e o ranking de vitórias se atualiza.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:turma-rank"}}, {"t": "Comece um jogo ou treino", "tela": "Início", "txt": "Na aba <b>Início</b>, toque em <b>Novo jogo ou treino</b>.", "alvo": "button[onclick*=\"newSess\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:scout"}}, {"t": "Campos da sessão", "tela": "Início › Nova sessão", "txt": "Preencha:<ul><li><b>Tipo</b>: Jogo ou Treino.</li><li><b>Nossa dupla</b> e <b>Adversários</b> separados por /. Ex.: Carla / Duda</li><li><b>Formato</b>: 1 set de 6, set curto de 4, melhor de 3 ou melhor de 3 curtos.</li><li><b>Saca primeiro</b> e a <b>ordem de saque</b> das duplas.</li><li>Treino: <b>Tema</b>, <b>Bloco</b> e <b>Objetivo</b>. Ex.: Saque e devolução</li></ul>Toque em <b>Começar</b>.", "alvo": "#n_a", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:open-sessao"}}, {"t": "Placar oficial e scout", "tela": "Início › Jogo ao vivo", "txt": "Registre ponto a ponto: 0/15/30/40, ponto decisivo, tie-break e super tie-break de 10. No scout, toque no <b>fundamento</b> (saque, devolução, voleio, smash, lob, deixadinha, gancho, bloqueio, defesa) e no resultado: winner, em jogo ou erro. Errou? <b>Desfazer</b> está sempre visível.", "alvo": "button[onclick*=\"undo\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:scout"}}, {"t": "Encerre e veja os destaques", "tela": "Início › Análise", "txt": "Toque em <b>Encerrar</b> e salve. Veja o <b>box score</b>, o <b>mapa da quadra</b> e os destaques: winners, devolução e erros não forçados. Exporte <b>PDF</b> ou <b>CSV</b>.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:scout"}}, {"t": "Treino, carga e carreira", "tela": "Mais › Carreira / Base científica", "txt": "Treino tem tema e meta, separado de jogo. Registre a <b>carga</b>:<ul><li><b>Minutos</b>. Ex.: 60</li><li><b>Esforço PSE (0 a 10)</b>. Ex.: 7</li><li><b>Dor (0 a 10)</b>. Ex.: 0</li></ul>Toque em <b>Salvar carga</b>. A <b>Carreira</b> mostra a evolução ano a ano.", "alvo": "#cg_min", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais-carreira"}}, {"t": "Crie um torneio", "tela": "Torneios › Novo", "txt": "Toque em <b>Novo</b> e preencha:<ul><li><b>Nome</b>. Ex.: Open de Beach Tennis</li><li><b>Data</b> e <b>Local</b>. Ex.: Arena Central</li><li><b>Tipo</b>: grupos com mata-mata, pontos corridos ou mata-mata.</li><li><b>Formato</b> e <b>Inscrição por dupla (R$)</b>. Ex.: 80</li></ul>Toque em <b>Criar torneio</b>.", "alvo": "#t_n", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:open-torneio"}}, {"t": "Resultados, caixa e palpites do torneio", "tela": "Torneios › Jogos", "txt": "Toque num jogo e digite os <b>games de cada set</b>. Ex.: 6 e 4. Toque em <b>Salvar placar</b>. No caixa do torneio lance taxa, pagamentos, despesas e prêmios. Palpites são com <b>fichas</b>, sem dinheiro.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:torneios"}}, {"t": "Crie um evento", "tela": "Mais › Eventos › Novo evento", "txt": "Preencha e toque em <b>Criar evento</b>:<ul><li><b>Nome</b>. Ex.: Churrasco da turma</li><li><b>Tipo</b>, <b>Data</b>, <b>Hora</b> e <b>Local</b>.</li></ul>Depois: <b>Nome do convidado</b>, itens da compra e rateio com <b>Chave Pix</b>.", "alvo": "#ev_n", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:open-evento"}}, {"t": "Caixa: primeira entrada", "tela": "Caixa", "txt": "Escolha o caixa (arena, turma, torneio ou evento) e toque em <b>Entrada</b>:<ul><li><b>Descrição</b>. Ex.: Aluguel da quadra 2</li><li><b>Valor (R$)</b>. Ex.: 120</li><li><b>Data</b> e <b>Categoria</b>.</li></ul>Toque em <b>Lançar</b>. Mensalidade: defina o <b>Valor da mensalidade (R$)</b> e marque quem pagou.", "alvo": "#en_d", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:open-entrada"}}, {"t": "Agenda de quadras", "tela": "Mais › Agenda de quadras", "txt": "Preencha e toque em <b>Adicionar</b>:<ul><li><b>Título</b>. Ex.: Turma de sábado</li><li><b>Quadra</b>. Ex.: Quadra 1</li><li><b>Data</b> e <b>Hora</b>.</li></ul>", "alvo": "#a_t", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais-ag"}}, {"t": "Mensagens, TV e galeria", "tela": "Mais", "txt": "<ul><li><b>Mensagens</b>: textos prontos, toque em <b>Copiar</b> e cole no WhatsApp.</li><li><b>Placar na TV</b>: abra <b>https://www.btscout.com.br</b> na TV com a mesma conta.</li><li><b>Galeria da arena</b>: álbuns e campeões. <b>Título do álbum</b>. Ex.: Campeões de sábado</li></ul>", "alvo": "button[onclick*=\"tvHelp\"]", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais"}}, {"t": "Mural e backup", "tela": "Mais › Procuro dupla / Equipe e dados", "txt": "No mural: <b>Título</b>, <b>Cidade</b> e <b>Detalhes</b>. Ex.: Jogador C procura dupla. Antes de trocar de celular, em <b>Equipe e dados</b> toque em <b>Copiar backup</b>.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:mais-busca"}}, {"t": "Rotina da arena", "tela": "Todo dia / semana / mês", "txt": "<ul><li><b>Todo dia de turma</b>: presença, sorteio e racha no caixa.</li><li><b>Todo jogo valendo</b>: placar oficial do início ao fim.</li><li><b>Toda semana</b>: agenda, mensalidades e ranking.</li><li><b>Todo mês</b>: carreira, caixa fechado e backup.</li></ul>Pronto: implantação completa.", "ir": {"rotulo": "Abrir esta tela", "acao": "fn:__guiaNav:scout"}}], "cores": {"fundo": "#0B2340", "destaque": "#C9A24B", "textoDestaque": "#0B2340"}, "fim": "Turma, placar oficial, torneios e caixa no ritmo da arena."};
+window.__guiaNav=function(spec){try{
+  var pov=document.getElementById('perfilov');if(pov)pov.remove();
+  var p=String(spec||'').split('-');
+  if(p[0]==='open'){
+    if(p[1]==='dupla'&&typeof editDupla==='function')editDupla();
+    else if(p[1]==='jogador'&&typeof jogModal==='function')jogModal();
+    else if(p[1]==='sessao'&&typeof newSess==='function')newSess();
+    else if(p[1]==='evento'&&typeof newEvento==='function')newEvento();
+    else if(p[1]==='entrada'&&typeof entryModal==='function')entryModal('arena','in');
+    else if(p[1]==='torneio'){if(typeof go==='function')go('torneios');U.tnew=true;render()}
+    return;
+  }
+  if(typeof go==='function')go(p[0]);
+  if(p[1]&&typeof U!=='undefined'){
+    if(p[0]==='mais')U.sub=p[1];
+    else if(p[0]==='turma')U.tsc=p[1];
+    else if(p[0]==='caixa')U.cview=p[1];
+    if(typeof render==='function')render();
+  }
+}catch(e){}};
+</script>
+<script>/* Guia de implantação interativo — checklist + spotlight no elemento real.
+   Modelo (benchmark 30/12/2026): checklist persistente com índice e progresso
+   salvo + destaque/recorte no elemento real da tela + balão curto posicionado
+   SEM cobrir o campo/botão indicado + rolagem até o elemento + guia recolhe
+   ao digitar + retomar/recomeçar ao voltar. Sem overlay de tela cheia. */
+(function () {
+  'use strict';
+  var CFG = window.GUIA_IMPLANTACAO;
+  if (!CFG || window.__guiaImplantacao) return;
+  window.__guiaImplantacao = true;
+  var KEY = 'guia-implantacao:' + CFG.id + ':v1';
+  var C = CFG.cores; // {fundo, destaque, textoDestaque}
+  var estado = ler() || { etapa: 0, feitas: [], concluido: false };
+  var aberto = false, recolhido = false, timer = null, alvoAtual = null;
+
+  function ler() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch (e) {} }
+  function el(tag, cls, html) { var d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var css = [
+    '.gi-btn{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2147483000;',
+    'background:' + C.fundo + ';color:#fff;border:2px solid ' + C.destaque + ';border-radius:999px;',
+    'padding:11px 16px;font:700 15px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;',
+    'box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;max-width:62vw;text-align:center}',
+    '.gi-btn:active{transform:scale(.97)}',
+    '.gi-anel{position:fixed;z-index:2147483001;pointer-events:none;border:3px solid ' + C.destaque + ';',
+    'border-radius:14px;box-shadow:0 0 0 9999px rgba(6,18,32,.55),0 0 0 6px rgba(255,255,255,.25);transition:all .25s ease}',
+    '.gi-balao{position:fixed;left:10px;right:10px;z-index:2147483002;background:#fff;color:#14202e;',
+    'border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.4);padding:14px 16px 12px;',
+    'font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-height:52vh;overflow:auto}',
+    '.gi-balao h3{margin:2px 0 2px;font-size:20px;line-height:1.25}',
+    '.gi-tela{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:' + C.fundo + '}',
+    '.gi-txt{margin:6px 0 4px}.gi-txt li{margin:4px 0}.gi-txt ul{margin:4px 0;padding-left:20px}',
+    '.gi-prog{height:8px;background:#e4eaf1;border-radius:99px;overflow:hidden;margin:8px 0 4px}',
+    '.gi-prog i{display:block;height:100%;background:' + C.destaque + ';border-radius:99px;transition:width .3s}',
+    '.gi-num{font-size:13px;color:#5a6b7d;font-weight:600}',
+    '.gi-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}',
+    '.gi-acoes button{flex:1 1 auto;min-height:48px;border-radius:12px;border:2px solid ' + C.fundo + ';',
+    'background:#fff;color:' + C.fundo + ';font:700 16px system-ui,sans-serif;padding:10px 12px;cursor:pointer}',
+    '.gi-acoes button.gi-prim{background:' + C.fundo + ';color:#fff;border-color:' + C.fundo + '}',
+    '.gi-acoes button.gi-ir{background:' + C.destaque + ';color:' + C.textoDestaque + ';border-color:' + C.destaque + ';flex-basis:100%}',
+    '.gi-acoes button:disabled{opacity:.4}',
+    '.gi-topo{display:flex;align-items:flex-start;gap:8px}.gi-topo .gi-x{margin-left:auto;flex:0 0 auto;',
+    'width:40px;height:40px;border-radius:50%;border:0;background:#eef2f7;font-size:19px;cursor:pointer;color:#14202e}',
+    '.gi-lista{list-style:none;margin:8px 0 0;padding:0}',
+    '.gi-lista button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#f4f7fb;',
+    'border:1px solid #dbe4ee;border-radius:12px;padding:12px;margin:0 0 8px;font:600 16px/1.3 system-ui,sans-serif;color:#14202e;cursor:pointer}',
+    '.gi-lista button.gi-atual{border-color:' + C.destaque + ';background:#fff;box-shadow:0 0 0 2px ' + C.destaque + '}',
+    '.gi-lista .gi-ok{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#dbe4ee;color:#5a6b7d;',
+    'display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}',
+    '.gi-lista .gi-feita .gi-ok{background:' + C.fundo + ';color:#fff}',
+    '.gi-mini{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:2147483002;',
+    'background:' + C.fundo + ';color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;',
+    'font:600 15px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}',
+    '.gi-mini button{flex:0 0 auto;min-height:44px;border-radius:10px;border:0;padding:8px 14px;',
+    'font:700 15px system-ui,sans-serif;cursor:pointer;background:' + C.destaque + ';color:' + C.textoDestaque + '}',
+    '.gi-mini .gi-mini-txt{flex:1;cursor:pointer}',
+    '@media (min-width:700px){.gi-balao{left:auto;right:16px;width:430px}.gi-mini{left:auto;width:430px}}'
+  ].join('');
+  var style = el('style'); style.textContent = css; document.head.appendChild(style);
+
+  var btn = el('button', 'gi-btn', '🧭 Guia de implantação');
+  btn.type = 'button'; btn.setAttribute('aria-label', 'Abrir o guia de implantação');
+  document.body.appendChild(btn);
+  btn.addEventListener('click', function () { abrir(true); });
+
+  var anel = null, balao = null, mini = null;
+
+  function limpar() {
+    [anel, balao, mini].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    anel = balao = mini = null; alvoAtual = null;
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function fechar() { aberto = false; recolhido = false; limpar(); btn.style.display = ''; }
+
+  function acharAlvo(passo) {
+    var sels = passo.alvo ? (Array.isArray(passo.alvo) ? passo.alvo : [passo.alvo]) : [];
+    for (var i = 0; i < sels.length; i++) {
+      var lista;
+      try { lista = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < lista.length; j++) {
+        var n = lista[j];
+        if (n.closest && n.closest('.gi-balao,.gi-mini,.gi-btn')) continue;
+        var r = n.getBoundingClientRect();
+        if (r.width > 4 && r.height > 4 && n.offsetParent !== null || r.width > 4 && getComputedStyle(n).position === 'fixed') return n;
+      }
+    }
+    return null;
+  }
+
+  function executar(acao) {
+    if (!acao) return;
+    try {
+      if (acao.indexOf('click:') === 0) {
+        var n = document.querySelector(acao.slice(6));
+        if (n) n.click();
+      } else if (acao.indexOf('fn:') === 0) {
+        var p = acao.slice(3).split(':');
+        if (typeof window[p[0]] === 'function') window[p[0]](p[1]);
+      } else if (acao.indexOf('text:') === 0) {
+        var q = acao.slice(5).split('|');
+        var els = document.querySelectorAll(q[0]);
+        for (var i = 0; i < els.length; i++) {
+          if ((els[i].textContent || '').replace(/\s+/g, ' ').indexOf(q[1]) >= 0) { els[i].click(); break; }
+        }
+      }
+    } catch (e) {}
+  }
+
+  function cabecalho(titulo, tela) {
+    return '<div class="gi-topo"><div><div class="gi-tela">' + esc(tela || CFG.nome) + '</div>' +
+      '<h3>' + esc(titulo) + '</h3></div>' +
+      '<button type="button" class="gi-x" data-gi="sair" aria-label="Sair do guia">✕</button></div>';
+  }
+  function progresso() {
+    var n = CFG.etapas.length, i = Math.min(estado.etapa, n - 1);
+    return '<div class="gi-prog"><i style="width:' + Math.round(((i + 1) / n) * 100) + '%"></i></div>' +
+      '<div class="gi-num">Etapa ' + (i + 1) + ' de ' + n + ' · ' + estado.feitas.length + ' feita(s)</div>';
+  }
+
+  function mostrarBalao(html) {
+    limpar();
+    balao = el('div', 'gi-balao', html);
+    balao.setAttribute('role', 'dialog'); balao.setAttribute('aria-label', 'Guia de implantação');
+    document.body.appendChild(balao);
+    balao.addEventListener('click', aoClicar);
+    return balao;
+  }
+
+  function aoClicar(e) {
+    var b = e.target.closest('[data-gi]');
+    if (!b) return;
+    var a = b.getAttribute('data-gi');
+    if (a === 'sair') { salvar(); fechar(); }
+    else if (a === 'retomar') { mostrarEtapa(); }
+    else if (a === 'recomecar') { estado = { etapa: 0, feitas: [], concluido: false }; salvar(); mostrarEtapa(); }
+    else if (a === 'agora-nao') { fechar(); }
+    else if (a === 'indice') { mostrarIndice(); }
+    else if (a === 'voltar') { if (estado.etapa > 0) estado.etapa--; salvar(); mostrarEtapa(); }
+    else if (a === 'proxima') { avancar(); }
+    else if (a === 'ir') {
+      var passo = CFG.etapas[estado.etapa];
+      if (passo && passo.ir) { executar(passo.ir.acao); setTimeout(function () { posicionar(true); }, 450); }
+    } else if (a.indexOf('pular:') === 0) {
+      estado.etapa = parseInt(a.slice(6), 10) || 0; estado.concluido = false; salvar(); mostrarEtapa();
+    } else if (a === 'expandir') { recolhido = false; mostrarEtapa(); }
+  }
+
+  function avancar() {
+    var i = estado.etapa;
+    if (estado.feitas.indexOf(i) < 0) estado.feitas.push(i);
+    if (i >= CFG.etapas.length - 1) { estado.concluido = true; salvar(); mostrarConclusao(); return; }
+    estado.etapa = i + 1; salvar(); mostrarEtapa();
+  }
+
+  function abrir(perguntar) {
+    aberto = true; recolhido = false; btn.style.display = 'none';
+    var comecou = estado.feitas.length > 0 || estado.etapa > 0;
+    if (perguntar && estado.concluido) { mostrarConclusao(); return; }
+    if (perguntar && comecou) {
+      mostrarBalao(cabecalho('Você já começou o guia', CFG.nome) +
+        '<div class="gi-txt">Você parou na <b>etapa ' + (estado.etapa + 1) + ' de ' + CFG.etapas.length +
+        '</b>: ' + esc(CFG.etapas[estado.etapa].t) + '.</div>' + progresso() +
+        '<div class="gi-acoes"><button type="button" class="gi-prim" data-gi="retomar">Retomar de onde parou</button>' +
+        '<button type="button" data-gi="recomecar">Começar do início</button>' +
+        '<button type="button" data-gi="indice">Ver o índice</button></div>');
+      posicionarBalao(null);
+      return;
+    }
+    mostrarEtapa();
+  }
+
+  function mostrarIndice() {
+    var itens = CFG.etapas.map(function (p, i) {
+      var feita = estado.feitas.indexOf(i) >= 0;
+      return '<li><button type="button" data-gi="pular:' + i + '" class="' +
+        (i === estado.etapa ? 'gi-atual ' : '') + (feita ? 'gi-feita' : '') + '">' +
+        '<span class="gi-ok">' + (feita ? '✓' : (i + 1)) + '</span><span>' + esc(p.t) +
+        '<br><small>' + esc(p.tela || '') + '</small></span></button></li>';
+    }).join('');
+    mostrarBalao(cabecalho('Índice de etapas', CFG.nome) + progresso() +
+      '<div class="gi-txt">Toque numa etapa para ir direto a ela. Você pode voltar aqui quando quiser.</div>' +
+      '<ul class="gi-lista">' + itens + '</ul>' +
+      '<div class="gi-acoes"><button type="button" class="gi-prim" data-gi="retomar">Voltar à etapa atual</button>' +
+      '<button type="button" data-gi="recomecar">Começar do início</button></div>');
+    posicionarBalao(null);
+  }
+
+  function mostrarConclusao() {
+    mostrarBalao(cabecalho('Implantação completa 🎉', CFG.nome) +
+      '<div class="gi-txt">Você passou por todas as <b>' + CFG.etapas.length + ' etapas</b>. ' +
+      esc(CFG.fim || 'O app está pronto para o dia a dia.') + '</div>' + progresso() +
+      '<div class="gi-acoes"><button type="button" class="gi-prim" data-gi="sair">Fechar e usar o app</button>' +
+      '<button type="button" data-gi="recomecar">Refazer o guia</button>' +
+      '<button type="button" data-gi="indice">Ver o índice</button></div>');
+    posicionarBalao(null);
+  }
+
+  function mostrarEtapa() {
+    recolhido = false;
+    var i = estado.etapa, passo = CFG.etapas[i];
+    if (!passo) { mostrarConclusao(); return; }
+    var ultima = i >= CFG.etapas.length - 1;
+    var html = cabecalho(passo.t, passo.tela) +
+      '<div class="gi-txt">' + passo.txt + '</div>' + progresso() +
+      '<div class="gi-acoes">' +
+      (passo.ir ? '<button type="button" class="gi-ir" data-gi="ir">➜ ' + esc(passo.ir.rotulo) + '</button>' : '') +
+      '<button type="button" data-gi="voltar"' + (i === 0 ? ' disabled' : '') + '>‹ Voltar</button>' +
+      '<button type="button" data-gi="indice">☰ Índice</button>' +
+      '<button type="button" class="gi-prim" data-gi="proxima">' + (ultima ? '✓ Já fiz — concluir' : '✓ Já fiz / Próxima') + '</button>' +
+      '</div>';
+    mostrarBalao(html);
+    posicionar(true);
+    timer = setInterval(function () { if (aberto && !recolhido) posicionar(false); }, 700);
+  }
+
+  /* Posiciona o anel no elemento real e o balão SEM cobrir esse elemento:
+     rola a tela até o elemento ficar visível, põe o balão abaixo dele se
+     houver espaço, senão acima; sem espaço nos dois lados, recolhe. */
+  function posicionar(rolar) {
+    if (!balao) return;
+    var passo = CFG.etapas[estado.etapa];
+    var alvo = passo ? acharAlvo(passo) : null;
+    alvoAtual = alvo;
+    if (!alvo) {
+      if (anel) { anel.remove(); anel = null; }
+      posicionarBalao(null);
+      return;
+    }
+    var r = alvo.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (rolar && (r.top < 70 || r.bottom > vh - 70)) {
+      try { alvo.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { alvo.scrollIntoView(); }
+      setTimeout(function () { if (aberto && !recolhido) posicionar(false); }, 420);
+    }
+    r = alvo.getBoundingClientRect();
+    if (!anel) { anel = el('div', 'gi-anel'); document.body.appendChild(anel); }
+    var pad = 6;
+    anel.style.left = Math.max(2, r.left - pad) + 'px';
+    anel.style.top = Math.max(2, r.top - pad) + 'px';
+    anel.style.width = Math.min(window.innerWidth - 4, r.width + pad * 2) + 'px';
+    anel.style.height = (r.height + pad * 2) + 'px';
+    posicionarBalao(r);
+  }
+
+  function posicionarBalao(r) {
+    if (!balao) return;
+    var vh = window.innerHeight, bh = balao.offsetHeight;
+    balao.style.top = ''; balao.style.bottom = '';
+    if (!r) { // sem alvo na tela: balão embaixo, acima da barra inferior
+      balao.style.bottom = 'calc(84px + env(safe-area-inset-bottom,0px))';
+      return;
+    }
+    var abaixo = vh - r.bottom - 14, acima = r.top - 14;
+    if (abaixo >= Math.min(bh, 240)) {
+      balao.style.top = (r.bottom + 12) + 'px';
+      balao.style.maxHeight = Math.max(170, abaixo - 8) + 'px';
+    } else if (acima >= Math.min(bh, 240)) {
+      balao.style.bottom = (vh - r.top + 12) + 'px';
+      balao.style.maxHeight = Math.max(170, acima - 8) + 'px';
+    } else if (abaixo >= acima && abaixo > 150) {
+      balao.style.top = (r.bottom + 12) + 'px';
+      balao.style.maxHeight = (abaixo - 8) + 'px';
+    } else if (acima > 150) {
+      balao.style.bottom = (vh - r.top + 12) + 'px';
+      balao.style.maxHeight = (acima - 8) + 'px';
+    } else {
+      recolher(); // elemento grande demais: guia vira barrinha no topo
+    }
+  }
+
+  /* Ao digitar (teclado aberto), o guia recolhe para uma barrinha no topo:
+     o campo real fica livre e visível. Toque na barrinha para reabrir. */
+  function recolher() {
+    if (!aberto || recolhido) return;
+    recolhido = true;
+    var passo = CFG.etapas[estado.etapa];
+    var titulo = passo ? passo.t : 'Guia';
+    limpar();
+    mini = el('div', 'gi-mini',
+      '<span class="gi-mini-txt" data-gi="expandir">🧭 Etapa ' + (estado.etapa + 1) + '/' + CFG.etapas.length +
+      ' · ' + esc(titulo) + '<br><small>Digite no campo destacado. Toque aqui para ver a instrução.</small></span>' +
+      '<button type="button" data-gi="proxima">✓ Já fiz</button>');
+    document.body.appendChild(mini);
+    mini.addEventListener('click', aoClicar);
+    // mantém o anel no campo enquanto digita
+    if (passo) {
+      var alvo = acharAlvo(passo);
+      if (alvo) {
+        var r = alvo.getBoundingClientRect();
+        anel = el('div', 'gi-anel');
+        anel.style.left = Math.max(2, r.left - 6) + 'px';
+        anel.style.top = Math.max(2, r.top - 6) + 'px';
+        anel.style.width = (r.width + 12) + 'px';
+        anel.style.height = (r.height + 12) + 'px';
+        document.body.appendChild(anel);
+      }
+    }
+  }
+
+  document.addEventListener('focusin', function (e) {
+    if (!aberto || recolhido) return;
+    var t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !(t.closest && t.closest('.gi-balao'))) {
+      setTimeout(recolher, 60);
+    }
+  }, true);
+  window.addEventListener('resize', function () { if (aberto && !recolhido) posicionar(false); });
+  window.addEventListener('scroll', function () {
+    if (aberto && !recolhido && alvoAtual) posicionar(false);
+  }, { passive: true });
+
+  /* Ao voltar ao app com o guia pela metade, pergunta se retoma. */
+  function perguntarAoVoltar() {
+    var comecou = estado.feitas.length > 0 || estado.etapa > 0;
+    if (!comecou || estado.concluido) return;
+    aberto = true; btn.style.display = 'none';
+    mostrarBalao(cabecalho('Continuar o guia?', CFG.nome) +
+      '<div class="gi-txt">Você parou na <b>etapa ' + (estado.etapa + 1) + ' de ' + CFG.etapas.length +
+      '</b>: ' + esc(CFG.etapas[estado.etapa].t) + '.</div>' + progresso() +
+      '<div class="gi-acoes"><button type="button" class="gi-prim" data-gi="retomar">Retomar de onde parou</button>' +
+      '<button type="button" data-gi="recomecar">Começar do início</button>' +
+      '<button type="button" data-gi="agora-nao">Agora não</button></div>');
+    posicionarBalao(null);
+  }
+  setTimeout(perguntarAoVoltar, 1600);
+
+  window.GuiaImplantacao = { abrir: function () { abrir(true); }, fechar: fechar };
+})();
+</script>
 </body>
 </html>
